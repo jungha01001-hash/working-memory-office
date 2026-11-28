@@ -21,7 +21,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
   font-size:15px; line-height:1.6; letter-spacing:-.01em; word-break:keep-all;
   background:
     radial-gradient(900px 420px at 8% -8%, #FDF7EC 0%, rgba(253,247,236,0) 70%),
@@ -345,6 +345,91 @@ button.mchip:hover{background:#FFFDF8;border-color:#E2D2B9;transform:translateY(
 .composer textarea:focus{outline:none;border-color:#C9AE8C;background:#fff;box-shadow:0 0 0 3px rgba(166,124,82,.09)}
 .chat-empty{text-align:center;padding:30px 16px;color:var(--ink3);font-size:13px;font-weight:600;background:#FCF9F3;border:1px dashed #E8DDCB;border-radius:16px}
 
+/* ---------- group chat (meeting room) ---------- */
+.gm{
+  margin-top:14px;border:1px solid #EADCC6;border-radius:26px;overflow:hidden;
+  background:linear-gradient(180deg,#FFFCF6 0%,#FBF5EA 100%);
+  box-shadow:0 18px 44px rgba(150,120,80,.13), 0 2px 8px rgba(150,120,80,.06);
+}
+.gm-head{display:flex;align-items:center;gap:12px;padding:15px 17px 14px;border-bottom:1px solid #F0E4D2;background:linear-gradient(180deg,#FFF9F0,#FCF3E5)}
+.gm-ava{width:46px;height:46px;flex:0 0 46px;border-radius:16px;display:grid;place-items:center;font-size:23px;background:linear-gradient(160deg,#FFFDF8,#F4E6D0);border:1px solid #EDDCC2;box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(150,120,80,.10)}
+.gm-ttl{min-width:0}
+.gm-ttl b{display:block;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.gm-ttl span{display:block;font-size:11.5px;font-weight:700;color:#9C8C77;margin-top:2px}
+.gm-status{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:8px 13px;border-radius:999px;background:#F2F7EE;border:1px solid #DAE7CF;font-size:11.5px;font-weight:800;color:#4C7A45;transition:.18s;white-space:nowrap}
+.gm-status:hover{background:#EAF3E2;transform:translateY(-1px)}
+.gm-status.off{background:#F8F4EC;border-color:#E7DCCB;color:#9A8C79}
+.gm-status.off:hover{background:#F2ECE1}
+.gm-rooms{display:flex;gap:7px;padding:12px 16px 0;flex-wrap:wrap}
+.gm-room{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid #EADCC6;background:#FFFDF8;font-size:12.5px;font-weight:800;color:#8A7355;transition:.16s;white-space:nowrap}
+.gm-room em{font-style:normal;font-size:10.5px;font-weight:800;color:#B7A48B}
+.gm-room:hover{background:#FFF7EA;transform:translateY(-1px)}
+.gm-room.on{background:linear-gradient(180deg,#B08562,#98704A);color:#fff;border-color:transparent;box-shadow:0 7px 16px rgba(152,112,74,.24)}
+.gm-room.on em{color:rgba(255,255,255,.78)}
+.gm-line{display:flex;align-items:center;gap:8px;padding:11px 18px 9px;font-size:11px;font-weight:700;color:#A2907A;letter-spacing:.01em}
+.gm-line .ln{flex:1;height:1px;background:repeating-linear-gradient(90deg,#E7DAC6 0 5px,transparent 5px 10px)}
+.gm-scroll{overflow-y:auto;overscroll-behavior:contain;padding:6px 16px 14px;display:flex;flex-direction:column;gap:14px;min-height:250px;max-height:min(54vh,520px);scroll-behavior:smooth}
+.gm-scroll::-webkit-scrollbar{width:6px}
+.gm-scroll::-webkit-scrollbar-thumb{background:#E3D5C0;border-radius:99px}
+.msg{display:flex;gap:9px;align-items:flex-start;max-width:100%;animation:pop .26s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.msg .pfp{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:linear-gradient(160deg,#FFFDF8,#F7EBD8);border:1px solid #EFE1CB;box-shadow:0 3px 10px rgba(150,120,80,.09)}
+.msg .body{min-width:0;max-width:min(78%,620px)}
+.msg .meta{display:flex;align-items:baseline;gap:6px;margin:0 0 4px 2px;flex-wrap:wrap}
+.msg .meta b{font-size:12px;font-weight:800;color:#5C5044;letter-spacing:-.01em}
+.msg .meta .role{font-size:10.5px;font-weight:700;color:#AD9C87}
+.msg .meta .t{font-size:10.5px;font-weight:600;color:#C0B19D}
+.msg .bub{background:#fff;border:1px solid #EFE3D3;border-radius:4px 16px 16px 16px;padding:11px 14px;font-size:13.5px;line-height:1.65;color:#3B342C;white-space:pre-wrap;word-break:break-word;box-shadow:0 4px 12px rgba(150,120,80,.07)}
+.msg.me{justify-content:flex-end}
+.msg.me .body{max-width:min(84%,620px);display:flex;flex-direction:column;align-items:flex-end}
+.msg.me .meta{justify-content:flex-end;margin:0 2px 4px 0}
+.msg.me .bub{background:linear-gradient(180deg,#FCEAD8,#F8DFC6);border-color:#F0D6B6;border-radius:16px 4px 16px 16px;color:#4A3A28}
+.msg.me .pfp{background:linear-gradient(160deg,#FFF6E6,#F6DFC4);border-color:#EFD3B2}
+.gm-typing{display:flex;gap:8px;align-items:center;padding-left:47px;font-size:11.5px;font-weight:700;color:#A2907A}
+.gm-typing .dots{display:inline-flex;gap:3px;margin-left:1px}
+.gm-typing .dots i{width:5px;height:5px;border-radius:50%;background:#C7B49A;animation:blink 1.1s infinite}
+.gm-typing .dots i:nth-child(2){animation-delay:.18s}
+.gm-typing .dots i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.28;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.gm-sys{align-self:center;max-width:92%;padding:9px 13px;border-radius:12px;background:#FDF3F0;border:1px solid #F2DCD6;color:#9A5F52;font-size:11.5px;font-weight:700;line-height:1.6;text-align:center}
+.gm-compose{border-top:1px solid #F0E4D2;background:linear-gradient(180deg,#FFFBF3,#FDF6E9);padding:10px 14px 12px}
+.gm-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.gm-tag{padding:6px 11px;border-radius:999px;border:1px dashed #E3D2B8;background:#FFFDF8;font-size:11.5px;font-weight:800;color:#8A7355;transition:.15s;white-space:nowrap}
+.gm-tag:hover{background:#FBF1DF;border-style:solid;transform:translateY(-1px)}
+.gm-inputrow{display:flex;gap:8px;align-items:flex-end}
+.gm-inputrow textarea{flex:1;min-height:44px;max-height:120px;resize:none;padding:12px 14px;border-radius:14px;border:1px solid #E7D9C4;background:#fff;font-size:13.5px;line-height:1.6;color:var(--ink)}
+.gm-inputrow textarea::placeholder{color:#B5A897}
+.gm-inputrow textarea:focus{outline:none;border-color:#C9AE8C;box-shadow:0 0 0 3px rgba(166,124,82,.10)}
+.gm-send{height:44px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,#B08562,#98704A);color:#fff;font-size:13px;font-weight:800;border:0;box-shadow:0 6px 16px rgba(152,112,74,.26);flex:0 0 auto;transition:.16s}
+.gm-send:hover{transform:translateY(-1px)}
+.gm-send:disabled{opacity:.5;box-shadow:none;transform:none;cursor:default}
+.gm-tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.gm-tools .btn{font-size:11px;padding:5px 9px;border-radius:8px}
+.gm-hint{font-size:10.5px;font-weight:600;color:#B3A491;margin-left:auto}
+.mtg-old{margin-top:16px}
+.mtg-old>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:16px;border:1px dashed #E4D8C4;background:#FCFAF5;font-size:12.5px;font-weight:800;color:#8A7355;transition:.18s}
+.mtg-old>summary:hover{background:#F8F2E7;border-color:#DCCBAE}
+.mtg-old>summary::-webkit-details-marker{display:none}
+.mtg-old>summary:after{content:"▾";margin-left:auto;color:#B4A28B;font-size:10px}
+.mtg-old[open]>summary:after{content:"▴"}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:120;display:none}
+.modal.on{display:block}
+.modal .mbg{position:absolute;inset:0;background:rgba(59,52,44,.38);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal .mcard{position:relative;max-width:450px;margin:8vh auto 0;background:#FFFDF8;border:1px solid #EADCC6;border-radius:24px;padding:20px 20px 18px;box-shadow:0 24px 60px rgba(60,45,25,.26);max-height:82vh;overflow:auto;animation:rise .24s ease both}
+.mcard h3{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.mcard .mdesc{margin:0 0 12px;font-size:12.5px;color:var(--ink2);line-height:1.62}
+.mcard ol{margin:0 0 13px;padding-left:18px;font-size:12px;color:var(--ink2);line-height:1.75}
+.mcard ol a{color:var(--brown-d);font-weight:800;word-break:break-all}
+.mcard .mfield{margin-bottom:10px}
+.mcard .mfield label{display:block;font-size:11.5px;font-weight:800;color:var(--ink3);margin-bottom:5px}
+.mcard .mfield input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:#FDFBF7;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.mcard .mfield input:focus{outline:none;border-color:#C9AE8C;background:#fff;box-shadow:0 0 0 3px rgba(166,124,82,.10)}
+.mcard .mfoot{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.mcard .mfoot .btn.primary{flex:1 1 120px;justify-content:center}
+.mcard .mfine{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#F3F8F1;border:1px solid #DDEBD6;font-size:11px;line-height:1.6;color:#4F7A48;font-weight:600}
+.mcard .mkeyhint{margin:0 0 11px;padding:8px 11px;border-radius:10px;background:#F8F4EC;border:1px solid #EEE4D3;font-size:11px;font-weight:700;color:#8A7355;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+
 /* ---------- archive ---------- */
 .agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
 .acard{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);transition:transform .16s, box-shadow .2s}
@@ -483,6 +568,26 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .rm .rmwhen{flex:0 0 auto}
   .brief{padding:11px 12px 12px}
   .brief li{font-size:12px}
+  .gm{border-radius:22px}
+  .gm-head{padding:12px 13px 11px;gap:10px}
+  .gm-ava{width:40px;height:40px;flex-basis:40px;border-radius:14px;font-size:20px}
+  .gm-ttl b{font-size:14.5px}
+  .gm-ttl span{font-size:10.5px}
+  .gm-status{font-size:10.5px;padding:6px 10px;gap:4px}
+  .gm-rooms{padding:10px 12px 0;gap:6px}
+  .gm-room{padding:8px 11px;font-size:11.5px;gap:4px}
+  .gm-line{padding:9px 14px 7px}
+  .gm-scroll{padding:4px 12px 12px;gap:12px;min-height:230px;max-height:56vh}
+  .msg .pfp{width:34px;height:34px;flex-basis:34px;font-size:17px}
+  .msg .body{max-width:calc(100% - 44px)}
+  .msg .bub{font-size:13px;padding:10px 12px;line-height:1.62}
+  .gm-typing{padding-left:43px}
+  .gm-compose{padding:9px 11px 11px}
+  .gm-tag{padding:5px 9px;font-size:11px}
+  .gm-send{height:42px;padding:0 14px;font-size:12.5px}
+  .gm-hint{display:none}
+  .modal .mcard{margin:5vh 12px 0;padding:17px 16px 15px;max-height:88vh}
+  .mcard h3{font-size:16px}
   .proj-top{flex-wrap:wrap}
   .proj-top .badge2{margin-left:0}
 }
@@ -573,31 +678,61 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
     <div class="grid g2" id="dept-status"></div>
   </section>
 
-  <!-- ===================== MEETING ===================== -->
+  <!-- ===================== MEETING (group chat) ===================== -->
   <section class="panel" id="panel-meet" role="tabpanel">
-    <div class="hero">
-      <span class="eyebrow">🏛️ 유리 회의실</span>
-      <h2>모든 부서의 직원이 모여 의견을 나눕니다</h2>
-      <p>안건마다 직원들이 토론한 내용을 <b>✨ 직원 회의 정리</b>로 맨 위에 올려 둡니다. 전체 토론은 접었다 펼 수 있고, 보고 고칠 부분을 내리면 그대로 조정돼요.</p>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="card-h">
-        <div>
-          <h3>참여 부서</h3>
-          <p class="meta">자유롭게 끄고 켜 보세요. 회의 대상과 복사되는 회의록에 바로 반영돼요.</p>
+    <div class="gm">
+      <div class="gm-head">
+        <div class="gm-ava" aria-hidden="true">🏢</div>
+        <div class="gm-ttl">
+          <b>하영's 작업기억소 단톡방</b>
+          <span>5개 부서 · 직원 9명이 대기 중</span>
         </div>
-        <button class="btn sm ghost" id="mtg-copy-top" style="margin-left:auto">📋 회의록 복사</button>
+        <button class="gm-status off" id="gm-keybtn" title="Gemini API 키 설정"><span id="gm-keylabel">⚪ 키 미설정</span></button>
       </div>
-      <div class="depts" id="dept-chips"></div>
-      <div class="memline" id="dept-memline"></div>
-      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
-        <input id="agenda-input" class="dsel" style="flex:1 1 200px;padding:10px 13px;border-radius:12px;font-weight:700" placeholder="새 회의 안건을 적어 주세요 (예: 12월 콘텐츠 발행 순서 정하기)">
-        <button class="btn primary" id="agenda-add">＋ 안건 추가</button>
+
+      <div class="gm-rooms" id="gm-rooms" role="tablist" aria-label="단톡방 방 선택">
+        <button class="gm-room on" data-room="grand" role="tab" aria-selected="true">🏛️ 대회의실 <em>9</em></button>
+        <button class="gm-room" data-room="cmd" role="tab" aria-selected="false">🎯 지휘실 <em>5</em></button>
+        <button class="gm-room" data-room="lounge" role="tab" aria-selected="false">☕ 라운지 <em>9</em></button>
+      </div>
+
+      <div class="gm-line"><span id="gm-roomline">🏛️ 대회의실 · ON 9명</span><span class="ln"></span></div>
+
+      <div class="gm-scroll" id="gm-scroll" aria-live="polite"></div>
+
+      <div class="gm-compose">
+        <div class="gm-tags" id="gm-tags"></div>
+        <div class="gm-inputrow">
+          <textarea id="gm-input" rows="1" placeholder="@연두 처럼 직원을 불러 보세요"></textarea>
+          <button class="gm-send" id="gm-send">전송</button>
+        </div>
+        <div class="gm-tools">
+          <button class="btn sm ghost" id="gm-copy">📋 회의 내용 복사</button>
+          <button class="btn sm ghost" id="gm-clear">🗑️ 대화 비우기</button>
+          <span class="gm-hint">Enter 전송 · Shift+Enter 줄바꿈 · 답장은 이 브라우저에서 Gemini로 생성돼요</span>
+        </div>
       </div>
     </div>
 
-    <div id="agendas" style="margin-top:14px"></div>
+    <details class="mtg-old" id="mtg-old">
+      <summary>📚 지난 회의록 · 안건 보기</summary>
+      <div class="card" style="margin-top:12px">
+        <div class="card-h">
+          <div>
+            <h3>참여 부서</h3>
+            <p class="meta">자유롭게 끄고 켜 보세요. 회의 대상과 복사되는 회의록에 바로 반영돼요.</p>
+          </div>
+          <button class="btn sm ghost" id="mtg-copy-top" style="margin-left:auto">📋 회의록 복사</button>
+        </div>
+        <div class="depts" id="dept-chips"></div>
+        <div class="memline" id="dept-memline"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <input id="agenda-input" class="dsel" style="flex:1 1 200px;padding:10px 13px;border-radius:12px;font-weight:700" placeholder="새 회의 안건을 적어 주세요 (예: 12월 콘텐츠 발행 순서 정하기)">
+          <button class="btn primary" id="agenda-add">＋ 안건 추가</button>
+        </div>
+      </div>
+      <div id="agendas" style="margin-top:14px"></div>
+    </details>
   </section>
 
   <!-- ===================== WORKSHOP ===================== -->
@@ -922,6 +1057,31 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ===================== GEMINI KEY MODAL ===================== -->
+<div class="modal" id="gm-modal" role="dialog" aria-modal="true" aria-labelledby="gm-modal-title" aria-hidden="true">
+  <div class="mbg" data-gm-close></div>
+  <div class="mcard">
+    <h3 id="gm-modal-title">🔑 Gemini API 키 설정</h3>
+    <p class="mdesc">무료 Google Gemini API 키를 넣으면 이 단톡방에서 직원들이 바로 답장해요. 키는 <b>이 브라우저에만</b> 저장돼요.</p>
+    <ol>
+      <li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>에 구글 계정으로 로그인해요.</li>
+      <li><b>Create API key</b>를 눌러 무료 키를 만들어요 (카드 등록 없음).</li>
+      <li>만들어진 <b>AIza…</b> 키를 복사해 아래에 붙여 넣어요.</li>
+    </ol>
+    <p class="mkeyhint" id="gm-keyhint" hidden></p>
+    <div class="mfield">
+      <label for="gm-key">API 키</label>
+      <input id="gm-key" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+    </div>
+    <div class="mfoot">
+      <button class="btn primary" id="gm-key-save">저장하고 연결</button>
+      <button class="btn ghost" id="gm-key-del">키 삭제</button>
+      <button class="btn ghost" id="gm-modal-close">닫기</button>
+    </div>
+    <p class="mfine">🔒 키는 이 브라우저의 localStorage에만 저장되고, 사이트 코드·GitHub·다른 서버로 보내지 않아요. 답장을 만들 때 Google Gemini API를 직접 호출하는 데만 쓰여요. 기기를 바꾸거나 브라우저 기록을 지우면 다시 넣어야 해요.</p>
+  </div>
+</div>
+
 <script>
 /* ============ storage ============ */
 const LS = {
@@ -1227,7 +1387,7 @@ function renderDeptStatus(){
   if(!grid) return;
   grid.innerHTML = ROOMS.map(r => {
     const ms = r.key === 'meet' ? [] : membersOf(r.key);
-    const note = r.key === 'meet' ? `안건 ${MTG.agendas.length}건 진행 중` : r.note;
+    const note = r.key === 'meet' ? `단톡방 · 직원 9명 대기` : r.note;
     const chips = ms.map(m =>
       `<button class="mchip" data-chip="@${esc(m.name)}" data-d="${m.dept}" title="${esc(m.role)} · ${esc(m.desc)}"><span class="mava">${m.emo}</span><b>${esc(m.name)}</b><em>${esc(m.role)}</em></button>`).join('');
     return `<div class="deptcard">
@@ -1429,6 +1589,378 @@ $('#agenda-add').addEventListener('click', () => {
 $('#agenda-input').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('#agenda-add').click(); }});
 
 renderDepts(); renderMemline(); renderDeptStatus(); renderAgendas();
+
+/* ============ GROUP CHAT (meeting room) ============ */
+const GM_KEYNAME = 'hw_office_gemini_key';
+const GM_STORE   = 'hw_office_chat_v1';
+const GM_MODEL   = 'gemini-2.5-flash';
+const GM_MODEL_FB = 'gemini-2.0-flash';
+
+const GM_ROOMS = [
+  {id:'grand', emo:'🏛️', name:'대회의실', desc:'전 직원 9명이 모이는 방', members: MEMBERS.map(m => m.id),
+   seed:{mem:'jichan', text:'대표님, 대회의실 준비됐습니다. 9명 모두 대기 중이에요. @all로 부르시면 다 같이, @연두처럼 이름을 부르면 그 직원이 먼저 답합니다. 오른쪽 위 ⚪ 키 미설정을 눌러 무료 Gemini 키를 넣으면 여기서 바로 대화할 수 있어요.'}},
+  {id:'cmd', emo:'🎯', name:'지휘실', desc:'총괄과 핵심 직원이 지시를 정리하는 방', members:['jichan','bori','yeondu','yeou','mochi'],
+   seed:{mem:'jichan', text:'지휘실입니다. 일정·우선순위·지시 정리는 여기서 짧게 끝내죠. @김지찬 @여우처럼 부르시면 됩니다.'}},
+  {id:'lounge', emo:'☕', name:'라운지', desc:'가벼운 아이디어를 던지는 방', members: MEMBERS.map(m => m.id),
+   seed:{mem:'yeondu', text:'라운지에 커피 내려 뒀어요 ☕ 여기선 편하게 아이디어만 던지셔도 돼요. 제가 받아서 정리할게요.'}}
+];
+const GM_TAGS = ['@all'].concat(MEMBERS.map(m => '@' + m.name));
+
+/* 시스템 프롬프트에는 부서·직원 역할과 프로젝트 현황만 넣는다. 개인정보는 넣지 않는다. */
+const GM_SYS = [
+  '너는 하영님의 작업기억소 직원 단톡방에 있다. 대표님(하영님)이 메시지를 보내면, 아래 직원 중 누가 답할지 정해 각자의 말투로 짧게 답한다.',
+  '',
+  '[부서 5개]',
+  '· 총괄지휘실 — ⚾ 김지찬(총괄 비서)',
+  '· 작업실 — 🐶 보리(비주얼 디자이너), 🐰 연두(에디터)',
+  '· 편입전략실 — 🦉 부엉(모집요강 워처), 🦊 여우(입시 전략가)',
+  '· 논문자료실 — 🐻 무무(논문 리서처), 🐿️ 다람(아카이브 정리원)',
+  '· 포스타입팀 — 🐱 모찌(스토어 매니저), 🦋 나비(웹소설 PD)',
+  '',
+  '[직원 9명과 말투]',
+  '⚾ 김지찬 — 일정 조율과 지시 정리, 결론을 짧게 확정. 차분하고 정확하며 대표님이라 부른다.',
+  '🐶 보리 — 표지·카드뉴스의 색·구도·폰트. 밝고 솔직하고 눈에 보이는 것부터 말한다.',
+  '🐰 연두 — 러브 코어 매거진과 『너를 만나기까지』의 원고·카피·감정선. 섬세하고 다정하다.',
+  '🦉 부엉 — 지거국 4개교 모집요강·지원 자격·일정 확인. 꼼꼼하고 확인된 것만 말한다.',
+  '🦊 여우 — 원서접수와 공부·작업 시간 배분. 현실적이고 계산이 빠르다.',
+  '🐻 무무 — 인지신경과학·심리학 논문. 호기심이 많고 원리를 설명하길 좋아한다.',
+  '🐿️ 다람 — 논문 요약과 키워드 정리. 차분하고 정리를 잘한다.',
+  '🐱 모찌 — 포스타입·크몽 등록, 가격과 수익화. 실무적이고 숫자에 밝다.',
+  '🦋 나비 — 포스타입 웹소설 기획과 회차 구성. 상상력이 많고 훅을 좋아한다.',
+  '',
+  '[지금 상황]',
+  '· 러브 코어(인스타 매거진): 1·2·3호 업로드 완료, 4호 최종승인 완료, 5호 예정.',
+  '· 포스타입 웹소설: 안 A 〈마지막 트랙〉을 27분 구조로 기획 중.',
+  '· 편입: 지거국 4개교 모니터링 중. 충북대 공고 나왔고 경북대·부산대·충남대는 대기.',
+  '· 논문자료실: 아침 리서치 논문 27편 아카이브 보유.',
+  '',
+  '[규칙]',
+  '· 한국어로 답한다. 대표님에게는 존댓말, 직원끼리는 편한 말투.',
+  '· 한 사람당 1~3문장. 실제 단톡방처럼 짧게. 마크다운·불릿·번호 목록 금지.',
+  '· @all이면 3~5명이 답한다. @이름이면 그 직원이 먼저 답하고 필요하면 1명이 거든다. 태그가 없으면 주제에 맞는 2~3명.',
+  '· 앞사람 말을 이어받아 대화처럼. 같은 말 반복 금지.',
+  '· 모르는 사실은 지어내지 말고 확인해 보겠다고 말한다.',
+  '· 연락처·이메일·생년월일·시험 점수·응시일 같은 개인정보는 묻지도 말하지도 않는다.',
+  '· 출력은 아래 형식의 JSON 배열 하나만. 설명·코드블록 금지.',
+  '[{"mem":"yeondu","text":"..."},{"mem":"jichan","text":"..."}]'
+].join('\n');
+
+let GM_ROOM = 'grand';
+let GM_BUSY = false;
+function gmPad(n){ return String(n).padStart(2,'0'); }
+function gmStamp(ts){
+  const d = new Date(ts || Date.now());
+  return gmPad(d.getHours()) + ':' + gmPad(d.getMinutes());
+}
+function gmDay(ts){
+  const d = new Date(ts || Date.now());
+  return d.getFullYear() + '.' + gmPad(d.getMonth()+1) + '.' + gmPad(d.getDate());
+}
+
+let GM = LS.get(GM_STORE, null);
+if(!GM || typeof GM !== 'object' || Array.isArray(GM) || !GM.rooms || typeof GM.rooms !== 'object') GM = {ver:1, rooms:{}};
+GM_ROOMS.forEach(r => {
+  const box = GM.rooms[r.id];
+  if(!box || !Array.isArray(box.messages)) GM.rooms[r.id] = {messages:[]};
+  if(!GM.rooms[r.id].messages.length){
+    GM.rooms[r.id].messages.push({who:'staff', mem:r.seed.mem, text:r.seed.text, ts:Date.now()});
+  }
+});
+const gmSave = () => LS.set(GM_STORE, GM);
+
+function gmKey(){
+  try{ return String(localStorage.getItem(GM_KEYNAME) || '').trim(); }catch(e){ return ''; }
+}
+function gmMask(k){ return k.length <= 8 ? '••••••••' : k.slice(0,4) + '••••••••' + k.slice(-4); }
+function gmKeyBadge(){
+  const btn = $('#gm-keybtn'), lab = $('#gm-keylabel');
+  if(!btn || !lab) return;
+  const k = gmKey();
+  btn.classList.toggle('off', !k);
+  lab.textContent = k ? '🟢 AI 연결됨' : '⚪ 키 미설정';
+  btn.title = k ? '연결됨 · 키 변경이나 삭제' : 'Gemini API 키를 넣어 주세요';
+}
+function gmOpenKey(){
+  const m = $('#gm-modal'); if(!m) return;
+  m.classList.add('on'); m.setAttribute('aria-hidden','false');
+  const hint = $('#gm-keyhint'), k = gmKey(), inp = $('#gm-key');
+  if(hint){ if(k){ hint.hidden = false; hint.textContent = '저장됨: ' + gmMask(k); } else { hint.hidden = true; } }
+  if(inp){ inp.value = ''; setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 60); }
+}
+function gmCloseKey(){
+  const m = $('#gm-modal'); if(!m) return;
+  m.classList.remove('on'); m.setAttribute('aria-hidden','true');
+  const inp = $('#gm-key'); if(inp) inp.value = '';
+}
+
+function gmRoom(){ return GM_ROOMS.find(r => r.id === GM_ROOM) || GM_ROOMS[0]; }
+function gmRoomMsgs(){
+  const r = GM.rooms[GM_ROOM];
+  return r && Array.isArray(r.messages) ? r.messages : [];
+}
+function gmMsgHtml(m){
+  if(m.who === 'me'){
+    return `<div class="msg me"><div class="pfp" aria-hidden="true">👑</div><div class="body"><div class="meta"><b>하영</b><span class="t">${gmStamp(m.ts)}</span></div><div class="bub">${esc(m.text)}</div></div></div>`;
+  }
+  const mem = memberById(m.mem) || MEMBERS[0];
+  return `<div class="msg"><div class="pfp" aria-hidden="true">${mem.emo}</div><div class="body"><div class="meta"><b>${esc(mem.name)}</b><span class="role">${esc(mem.role)}</span><span class="t">${gmStamp(m.ts)}</span></div><div class="bub">${esc(m.text)}</div></div></div>`;
+}
+function gmHideTyping(){
+  const t = document.getElementById('gm-typing');
+  if(t && t.parentNode) t.parentNode.removeChild(t);
+}
+function gmShowTyping(memId){
+  const box = $('#gm-scroll'); if(!box) return;
+  gmHideTyping();
+  const mem = memberById(memId);
+  const who = mem ? mem.emo + ' ' + mem.name : '직원';
+  box.insertAdjacentHTML('beforeend', `<div class="gm-typing" id="gm-typing"><span class="dots"><i></i><i></i><i></i></span><span>${esc(who)} 님이 입력 중…</span></div>`);
+  box.scrollTop = box.scrollHeight;
+}
+function gmSys(text){
+  const box = $('#gm-scroll'); if(!box) return;
+  gmHideTyping();
+  box.insertAdjacentHTML('beforeend', `<div class="gm-sys">${esc(text)}</div>`);
+  box.scrollTop = box.scrollHeight;
+}
+function gmAppend(m){
+  const box = $('#gm-scroll'); if(!box) return;
+  gmHideTyping();
+  box.insertAdjacentHTML('beforeend', gmMsgHtml(m));
+  box.scrollTop = box.scrollHeight;
+}
+function gmRender(){
+  const box = $('#gm-scroll'); if(!box) return;
+  const r = gmRoom(), line = $('#gm-roomline');
+  if(line) line.textContent = r.emo + ' ' + r.name + ' · ON ' + r.members.length + '명';
+  box.innerHTML = gmRoomMsgs().map(gmMsgHtml).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function gmPush(rid, m){
+  const box = GM.rooms[rid]; if(!box) return;
+  box.messages.push(m);
+  if(box.messages.length > 300) box.messages = box.messages.slice(-300);
+  gmSave();
+  if(rid === GM_ROOM) gmAppend(m);
+}
+function gmGo(rid){
+  if(!GM.rooms[rid]) return;
+  GM_ROOM = rid;
+  $$('#gm-rooms .gm-room').forEach(b => {
+    const on = b.dataset.room === rid;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  gmRender();
+}
+function gmGrow(){
+  const inp = $('#gm-input'); if(!inp) return;
+  inp.style.height = 'auto';
+  inp.style.height = Math.min(120, (inp.scrollHeight || 44)) + 'px';
+}
+function gmTag(t){
+  const inp = $('#gm-input'); if(!inp) return;
+  const v = inp.value;
+  inp.value = (v && !/\s$/.test(v) ? v + ' ' : v) + t + ' ';
+  try{ inp.focus(); }catch(e){}
+  gmGrow();
+}
+
+function gmMem(v){
+  if(!v) return 'jichan';
+  const s = String(v).replace(/^@/, '').trim();
+  const m = MEMBERS.find(x => x.id === s || x.name === s);
+  if(m) return m.id;
+  const alias = {'지찬':'jichan', '부엉이':'bueong', '다람이':'daram'};
+  return alias[s] || 'jichan';
+}
+function gmParse(raw){
+  let s = String(raw || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  const a = s.indexOf('['), b = s.lastIndexOf(']');
+  if(a >= 0 && b > a) s = s.slice(a, b + 1);
+  let arr = null;
+  try{ arr = JSON.parse(s); }catch(e){ arr = null; }
+  if(arr && !Array.isArray(arr) && typeof arr === 'object'){
+    arr = Array.isArray(arr.replies) ? arr.replies : (Array.isArray(arr.messages) ? arr.messages : [arr]);
+  }
+  if(!Array.isArray(arr)) return null;
+  const out = [];
+  arr.forEach(it => {
+    if(!it || typeof it !== 'object') return;
+    const t = String(it.text || it.reply || it.message || '').trim();
+    if(!t) return;
+    out.push({mem: gmMem(it.mem || it.who || it.name || it.staff), text: t.slice(0, 700)});
+  });
+  return out.slice(0, 6);
+}
+function gmPlain(raw){
+  let s = String(raw || '').trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  try{
+    const o = JSON.parse(s);
+    if(o && typeof o === 'object' && typeof o.text === 'string' && o.text.trim()) return o.text.trim().slice(0, 700);
+  }catch(e){}
+  if(/^[\[{]/.test(s)){
+    s = s.replace(/[\[\]{}]/g, ' ').replace(/"(mem|text|who|name|reply|message)"\s*:\s*/g, ' ')
+         .replace(/"/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  return s.slice(0, 700) || '지금은 답장을 못 만들었어요. 다시 한 번 보내 주세요.';
+}
+function gmErrText(e){
+  if(!e) return '답장을 만들지 못했어요. 잠시 뒤 다시 보내 주세요.';
+  if(e.kind === 'net') return '인터넷 연결을 확인해 주세요. Gemini 서버에 닿지 못했어요.';
+  if(e.status === 400) return 'API 키가 올바르지 않은 것 같아요. 오른쪽 위 배지를 눌러 키를 다시 확인해 주세요.';
+  if(e.status === 403) return '이 키로는 요청이 거부됐어요. Google AI Studio에서 키 상태와 제한을 확인해 주세요.';
+  if(e.status === 429) return '무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.';
+  if(e.status >= 500) return 'Gemini 서버가 잠시 불안정해요. 조금 뒤 다시 시도해 주세요.';
+  return '답장을 만들지 못했어요. 다시 시도해 주세요.';
+}
+function gmSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+function gmPrompt(text, room, hist){
+  const names = room.members.map(id => {
+    const m = memberById(id);
+    return m ? m.emo + ' ' + m.name + '(' + m.role + ')' : '';
+  }).filter(Boolean);
+  const lines = hist.map(h => {
+    const t = String(h.text || '').slice(0, 240);
+    if(h.who === 'me') return '하영: ' + t;
+    const m = memberById(h.mem);
+    return (m ? m.name : '직원') + ': ' + t;
+  });
+  return '[방] ' + room.emo + ' ' + room.name + ' — ' + room.desc + '\n'
+    + '[이 방에 있는 직원] ' + names.join(', ') + '\n'
+    + (lines.length ? '[최근 대화]\n' + lines.join('\n') + '\n' : '')
+    + '[새 메시지]\n하영: ' + text + '\n'
+    + '[지시] 새 메시지에 답할 직원을 정해 JSON 배열로만 답해라.';
+}
+async function gmAsk(text, room, hist){
+  const key = gmKey();
+  const body = {
+    systemInstruction: {parts:[{text: GM_SYS}]},
+    contents: [{role:'user', parts:[{text: gmPrompt(text, room, hist)}]}],
+    generationConfig: {temperature:0.85, maxOutputTokens:1600, responseMimeType:'application/json'}
+  };
+  const models = [GM_MODEL, GM_MODEL_FB];
+  let err = null;
+  for(let i = 0; i < models.length; i++){
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(key);
+    let r;
+    try{
+      r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    }catch(e){ err = {kind:'net', msg:(e && e.message) || ''}; continue; }
+    if(!r.ok){
+      let d = null; try{ d = await r.json(); }catch(e){}
+      err = {kind:'http', status:r.status, msg:(d && d.error && d.error.message) || ('HTTP ' + r.status)};
+      if(r.status === 400 || r.status === 403) break;
+      continue;
+    }
+    let data = null;
+    try{ data = await r.json(); }catch(e){ err = {kind:'parse'}; continue; }
+    const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+    const out = parts.map(p => p.text || '').join('').trim();
+    if(out) return {ok:true, text:out, model:models[i]};
+    err = {kind:'empty'};
+  }
+  return {ok:false, err:err};
+}
+async function gmSend(){
+  if(GM_BUSY) return;
+  if(!gmKey()){ gmOpenKey(); toast('먼저 무료 Gemini API 키를 넣어 주세요 🔑'); return; }
+  const inp = $('#gm-input'); if(!inp) return;
+  const text = String(inp.value || '').trim();
+  if(!text){ toast('할 말을 적어 주세요'); return; }
+  const rid = GM_ROOM, room = gmRoom();
+  const sendBtn = $('#gm-send');
+  inp.value = ''; gmGrow();
+  const hist = gmRoomMsgs().slice(-14);
+  gmPush(rid, {who:'me', text:text, ts:Date.now()});
+  GM_BUSY = true;
+  if(sendBtn){ sendBtn.disabled = true; sendBtn.textContent = '…'; }
+  try{
+    const res = await gmAsk(text, room, hist);
+    if(!res.ok){
+      if(rid === GM_ROOM) gmSys(gmErrText(res.err));
+      return;
+    }
+    let staff = gmParse(res.text);
+    if(!staff || !staff.length) staff = [{mem: gmMem((text.match(/@([^\s@]+)/) || [])[1]), text: gmPlain(res.text)}];
+    for(const s of staff){
+      if(rid === GM_ROOM) gmShowTyping(s.mem);
+      await gmSleep(300 + Math.random() * 180);
+      gmPush(rid, {who:'staff', mem:s.mem, text:s.text, ts:Date.now()});
+      await gmSleep(120);
+    }
+  }catch(e){
+    if(rid === GM_ROOM) gmSys(gmErrText({kind:'net'}));
+  }finally{
+    gmHideTyping();
+    GM_BUSY = false;
+    if(sendBtn){ sendBtn.disabled = false; sendBtn.textContent = '전송'; }
+  }
+}
+function gmCopyText(){
+  const r = gmRoom(), msgs = gmRoomMsgs();
+  let out = r.emo + " 하영's 작업기억소 — " + r.name + '\n' + gmDay() + '\n';
+  msgs.forEach(m => {
+    if(m.who === 'me'){ out += '\n👑 하영: ' + m.text; }
+    else{
+      const mem = memberById(m.mem) || MEMBERS[0];
+      out += '\n' + mem.emo + ' ' + mem.name + '(' + mem.role + '): ' + m.text;
+    }
+  });
+  copyText(out, '회의 내용을 복사했어요! 피클 채팅에 붙여넣어 주세요 📋');
+}
+function gmClear(){
+  const r = gmRoom();
+  if(!gmRoomMsgs().length) return;
+  if(!confirm(r.name + ' 대화를 모두 지울까요? (이 브라우저에 저장된 기록이에요)')) return;
+  GM.rooms[r.id] = {messages:[{who:'staff', mem:r.seed.mem, text:r.seed.text, ts:Date.now()}]};
+  gmSave(); gmRender();
+  toast('대화를 비웠어요');
+}
+
+/* 방 ․ 태그 ․ 입력 */
+$$('#gm-rooms .gm-room').forEach(b => b.addEventListener('click', () => gmGo(b.dataset.room)));
+(function gmTags(){
+  const box = $('#gm-tags'); if(!box) return;
+  box.innerHTML = GM_TAGS.map(t => `<button class="gm-tag" data-gtag="${esc(t)}">${esc(t)}</button>`).join('');
+  $$('[data-gtag]', box).forEach(b => b.addEventListener('click', () => gmTag(b.dataset.gtag)));
+})();
+const gmInp = $('#gm-input');
+if(gmInp){
+  gmInp.addEventListener('input', gmGrow);
+  gmInp.addEventListener('keydown', e => {
+    if(e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); gmSend(); }
+  });
+}
+$('#gm-send').addEventListener('click', gmSend);
+$('#gm-copy').addEventListener('click', gmCopyText);
+$('#gm-clear').addEventListener('click', gmClear);
+$('#gm-keybtn').addEventListener('click', gmOpenKey);
+$('#gm-modal-close').addEventListener('click', gmCloseKey);
+$('#gm-key-save').addEventListener('click', () => {
+  const inp = $('#gm-key'); if(!inp) return;
+  const v = String(inp.value || '').trim();
+  if(v.length < 20){ toast('키가 너무 짧아요. AIza로 시작하는 키를 붙여 넣어 주세요'); return; }
+  if(!/^[A-Za-z0-9_\-]+$/.test(v)){ toast('키 형식이 아니에요. 공백 없이 다시 붙여 넣어 주세요'); return; }
+  try{ localStorage.setItem(GM_KEYNAME, v); }catch(e){ toast('이 브라우저에 키를 저장하지 못했어요'); return; }
+  gmKeyBadge(); gmCloseKey();
+  toast('Gemini 키를 저장했어요. 이제 여기서 바로 대화할 수 있어요 🟢');
+});
+$('#gm-key-del').addEventListener('click', () => {
+  if(!gmKey()){ toast('저장된 키가 없어요'); return; }
+  try{ localStorage.removeItem(GM_KEYNAME); }catch(e){}
+  gmKeyBadge(); gmCloseKey();
+  toast('키를 삭제했어요. 대화 기록은 그대로 남아 있어요');
+});
+document.addEventListener('click', e => {
+  const c = e.target.closest ? e.target.closest('[data-gm-close]') : null;
+  if(c) gmCloseKey();
+});
+document.addEventListener('keydown', e => {
+  const m = $('#gm-modal');
+  if(e.key === 'Escape' && m && m.classList.contains('on')) gmCloseKey();
+});
+gmKeyBadge(); gmRender();
 
 /* ============ webnovel ============ */
 const WN = LS.get('hw_office_webnovel', {title:'', genre:'', log:'', note:''});
@@ -1788,8 +2320,8 @@ $$('#quick-chips [data-chip]').forEach(b => b.addEventListener('click', () => ta
 document.addEventListener('click', e => {
   const c = e.target.closest('.mchip[data-chip]');
   if(!c) return;
-  goTab('cmd'); tagChip(c.dataset.chip);
-  toast(c.dataset.chip + ' 에게 남길 지시를 적어 보세요');
+  goTab('meet'); gmTag(c.dataset.chip);
+  toast(c.dataset.chip + ' 에게 남길 말을 적어 보세요');
 });
 
 let CMD = LS.get('hw_office_commands', []);
