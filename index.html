@@ -1813,14 +1813,25 @@ function gmPlain(raw){
   }
   return s.slice(0, 700) || '지금은 답장을 못 만들었어요. 다시 한 번 보내 주세요.';
 }
+function gmErrNote(e){
+  if(!e) return '';
+  if(e.status) return ' (HTTP ' + e.status + ')';
+  if(e.kind === 'empty') return ' (빈 응답)';
+  if(e.kind === 'parse') return ' (응답 해석 실패)';
+  return '';
+}
 function gmErrText(e){
   if(!e) return '답장을 만들지 못했어요. 잠시 뒤 다시 보내 주세요.';
-  if(e.kind === 'net') return '인터넷 연결을 확인해 주세요. Gemini 서버에 닿지 못했어요.';
-  if(e.status === 400) return 'API 키가 올바르지 않은 것 같아요. 오른쪽 위 배지를 눌러 키를 다시 확인해 주세요.';
-  if(e.status === 403) return '이 키로는 요청이 거부됐어요. Google AI Studio에서 키 상태와 제한을 확인해 주세요.';
-  if(e.status === 429) return '무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요.';
-  if(e.status >= 500) return 'Gemini 서버가 잠시 불안정해요. 조금 뒤 다시 시도해 주세요.';
-  return '답장을 만들지 못했어요. 다시 시도해 주세요.';
+  if(e.kind === 'net') return '인터넷 연결을 확인해 주세요. Gemini 서버에 닿지 못했어요.' + (e.msg ? ' [' + String(e.msg).slice(0, 80) + ']' : '');
+  if(e.status === 400) return 'API 키가 올바르지 않은 것 같아요. 오른쪽 위 배지를 눌러 키를 다시 확인해 주세요. (HTTP 400)';
+  if(e.status === 401) return 'API 키 인증이 거부됐어요(401). 키를 다시 확인하거나 새로 발급해 주세요.';
+  if(e.status === 403) return '이 키로는 요청이 거부됐어요. Google AI Studio에서 키 상태와 제한을 확인해 주세요. (HTTP 403)';
+  if(e.status === 429) return '무료 사용 한도를 넘었어요. 잠시 뒤 다시 시도해 주세요. (HTTP 429)';
+  if(e.status >= 500) return 'Gemini 서버가 잠시 불안정해요. 조금 뒤 다시 시도해 주세요. (HTTP ' + e.status + ')';
+  if(e.kind === 'empty') return 'Gemini가 빈 응답을 보냈어요. 다시 시도해 주세요. (빈 응답)';
+  if(e.kind === 'parse') return 'Gemini 응답을 해석하지 못했어요. 다시 시도해 주세요. (응답 해석 실패)';
+  return '답장을 만들지 못했어요' + gmErrNote(e) + '. 다시 시도해 주세요.'
+    + (e.msg ? ' — ' + String(e.msg).slice(0, 120) : '');
 }
 function gmSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 function gmPrompt(text, room, hist){
@@ -1850,15 +1861,15 @@ async function gmAsk(text, room, hist){
   const models = [GM_MODEL, GM_MODEL_FB];
   let err = null;
   for(let i = 0; i < models.length; i++){
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent?key=' + encodeURIComponent(key);
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent';
     let r;
     try{
-      r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':key}, body: JSON.stringify(body)});
     }catch(e){ err = {kind:'net', msg:(e && e.message) || ''}; continue; }
     if(!r.ok){
       let d = null; try{ d = await r.json(); }catch(e){}
       err = {kind:'http', status:r.status, msg:(d && d.error && d.error.message) || ('HTTP ' + r.status)};
-      if(r.status === 400 || r.status === 403) break;
+      if(r.status === 400 || r.status === 401 || r.status === 403) break;
       continue;
     }
     let data = null;
