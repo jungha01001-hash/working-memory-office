@@ -1102,6 +1102,13 @@ const saveMtg = () => LS.set('hw_office_meeting_v1', MTG);
 /* v4: 안건 카드에 ‘✨ 직원 회의 정리’ 요약과 ‘🎯 대표님 조정·명령’을 넣는다.
    초기 안건은 새 요약으로 갈아 끼우고, 하영님이 쓴 결론·지시·의견과 직접 만든 안건은 그대로 남긴다.
    v5: 카톡 테마 사업 취소 — 안건 1의 요약·발언을 『너를 만나기까지』 맛보기 PDF 중심으로 갱신. */
+/* v4 씨드가 남긴 테마 등록 발언 — 취소된 계획이라 옮기지 않는다 (하영님이 직접 쓴 의견은 그대로 남김) */
+const RETIRED_SEED_TEXTS = new Set([
+  '그러면 채널 소개글은 제가 쓸게요. 테마 3종과 러브코어 매거진을 한 세계관으로 묶고, 기록책은 ‘곧 나옴’으로만 걸어 둘게요. 다음 상품으로 넘어가는 길이 생겨요.',
+  '12월 첫째 주는 원서접수와 서류가 최우선입니다. 그 주엔 새 일을 벌이지 말고 거의 끝난 일만 마무리하죠. 보리, 테마 등록 검수는 언제까지 가능해요?',
+  '검수는 30분이면 돼요. 모찌가 8일에 올리면 저는 그날 확인만 하면 끝이에요.',
+  '네, 8일에 3종 한 번에 올리고 9일에 소개글만 손보면 끝나요. 그 뒤엔 손 안 대도 자동으로 돌아가게 둘게요.'
+]);
 if(MTG.ver !== SEED.ver){
   const prev = new Map(MTG.agendas.map(a => [a.id, a]));
   const seedIds = new Set(SEED.agendas.map(a => a.id));
@@ -1111,9 +1118,9 @@ if(MTG.ver !== SEED.ver){
     // 대표님이 쓴 결론/조정 지시는 그대로 살린다
     const dir = (old.directive || old.conclusion || '');
     if(dir.trim()) a.directive = dir;
-    // 사용자가 직접 더한 의견도 남긴다 (초기 의견과 같은 문장은 중복 제외)
+    // 사용자가 직접 더한 의견도 남긴다 (초기 의견·취소된 씨드 발언은 제외)
     const seeded = new Set(a.opinions.map(o => o.text));
-    const extra = (old.opinions || []).filter(o => !seeded.has(o.text));
+    const extra = (old.opinions || []).filter(o => !seeded.has(o.text) && !RETIRED_SEED_TEXTS.has(o.text));
     if(extra.length) a.opinions = a.opinions.concat(extra);
     return a;
   });
