@@ -518,6 +518,127 @@ button.file:hover{background:#FFFDF8;border-color:#E2D2B9;transform:translateY(-
 .note textarea:focus{outline:none;border-color:#C9A878;box-shadow:0 0 0 3px rgba(166,124,82,.08)}
 .note .nthint{margin:8px 0 0;font-size:10.5px;color:#B0A493;font-weight:600}
 
+/* ---------- calendar ---------- */
+.calcard{padding:16px 16px 12px}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cal-title{display:flex;align-items:center;gap:8px;min-width:0}
+.cal-title h3{margin:0;font-size:20px;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cal-nav{
+  width:30px;height:30px;flex:0 0 30px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--ink2);line-height:1;padding:0 0 2px;
+  transition:background .15s, border-color .15s, color .15s;
+}
+.cal-nav:hover{background:var(--beige2);border-color:#E2D3BC;color:var(--ink)}
+.cal-head .btn{margin-left:auto;flex:0 0 auto}
+.cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:2px}
+.cal-dow span{text-align:center;font-size:11.5px;font-weight:800;color:var(--ink3);padding:3px 0;letter-spacing:0}
+.cal-dow .sun{color:#D46A6A}
+.cal-dow .sat{color:#5B7FB9}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}
+.cal-cell{
+  min-width:0;min-height:78px;padding:4px 3px 5px;border:0;border-radius:12px;background:transparent;
+  display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;
+  transition:background .15s, box-shadow .15s;
+}
+.cal-cell:hover{background:#FBF6EE}
+.cal-cell .cnum{
+  width:26px;height:26px;flex:0 0 26px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+.cal-cell.sun .cnum{color:#D46A6A}
+.cal-cell.sat .cnum{color:#5B7FB9}
+.cal-cell.out .cnum{color:#CDC2B4;font-weight:600}
+.cal-cell.out{opacity:.72}
+.cal-cell.today .cnum{background:#2F80ED;color:#fff;font-weight:800;box-shadow:0 4px 10px rgba(47,128,237,.26)}
+.cal-cell.sel{background:#FBF3E6;box-shadow:inset 0 0 0 1.5px #D9BE97}
+.cal-cell.sel.today{background:#F2F8FF;box-shadow:inset 0 0 0 1.5px #9CC0F0}
+.cal-cell:focus-visible{outline:2px solid var(--brown);outline-offset:1px}
+.cpl{display:flex;flex-direction:column;gap:2px;width:100%;min-width:0;align-items:stretch}
+.cpl-pill{
+  display:block;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:9.5px;font-weight:700;line-height:1.5;padding:1px 4px;border-radius:5px;text-align:left;letter-spacing:-.02em;
+}
+.cpl-pill.pink{background:#FBE2EA;color:#A8566F}
+.cpl-pill.beige{background:#F4E6D0;color:#8A6942}
+.cpl-pill.mint{background:#DBEFE5;color:#3E7B62}
+.cpl-pill.blue{background:#DFEAFA;color:#41628D}
+.cpl-pill.done{text-decoration:line-through;opacity:.55}
+.cpl-pill .cpt{margin-right:3px;opacity:.8;font-weight:800}
+.cmore{font-size:9px;font-weight:800;color:var(--ink3);text-align:left;padding-left:5px;letter-spacing:0}
+.cal-legend{display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:10px;font-size:10.5px;color:var(--ink3);font-weight:600;line-height:1.5}
+.cal-legend b{color:var(--ink2);font-weight:800}
+.cal-legend .lg{display:inline-flex;align-items:center;gap:4px}
+.cal-legend .lg i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.cal-legend .lg i.b{background:#2F80ED}
+.cal-legend .lg i.s{background:#FBF3E6;box-shadow:inset 0 0 0 1px #D9BE97}
+
+/* ---------- todo panel ---------- */
+.calday-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.calday-head h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.03em}
+.calday-head .meta{margin:3px 0 0;font-size:12px;color:var(--ink3);font-weight:600}
+.calday-head .pill{margin-left:auto}
+.todo-compose{display:flex;gap:8px}
+.todo-compose input[type=text]{
+  flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);
+  background:#FFFDF9;font-size:14px;font-weight:600;transition:border-color .15s, box-shadow .15s;
+}
+.todo-compose input[type=text]::placeholder{color:#B9AC9B;font-weight:600}
+.todo-compose input[type=text]:focus{outline:none;border-color:#CFAF84;box-shadow:0 0 0 3px rgba(199,166,126,.16)}
+.todo-compose .btn{height:auto;padding:0 16px;flex:0 0 auto}
+.todo-opts{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.topt{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;
+}
+.topt input[type=time]{border:0;background:transparent;padding:0;width:76px;font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:0}
+.topt input[type=time]:focus{outline:none}
+.tswatch{display:flex;align-items:center;gap:7px;margin-left:2px}
+.tswatch .lab{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:0}
+.tsw{
+  width:22px;height:22px;border-radius:50%;border:2px solid #fff;padding:0;
+  box-shadow:0 0 0 1px var(--line);transition:transform .15s, box-shadow .15s;
+}
+.tsw[data-c=pink]{background:#F5C6D4}
+.tsw[data-c=beige]{background:#EAD3B0}
+.tsw[data-c=mint]{background:#BFE3D2}
+.tsw[data-c=blue]{background:#C3DAF6}
+.tsw.on{box-shadow:0 0 0 2px var(--brown);transform:scale(1.06)}
+.tsw:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.todo-list{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.todo{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border-radius:12px;
+  background:#fff;border:1px solid var(--line2);border-left:3px solid #E7BCCB;
+}
+.todo[data-c=pink]{border-left-color:#E7BCCB;background:#FFFCFD}
+.todo[data-c=beige]{border-left-color:#DFC49B;background:#FFFDF9}
+.todo[data-c=mint]{border-left-color:#A9D6C1;background:#FCFefF}
+.todo[data-c=blue]{border-left-color:#B4CFEF;background:#FCFDFF}
+.tcheck{position:relative;flex:0 0 auto;display:grid;place-items:center;padding-top:1px}
+.tcheck input{
+  appearance:none;-webkit-appearance:none;width:19px;height:19px;margin:0;border-radius:6px;
+  border:1.6px solid #D3C5B1;background:#fff;cursor:pointer;transition:.15s;
+}
+.tcheck input:hover{border-color:#BCA588}
+.tcheck input:checked{
+  border-color:#7FA890;background:#7FA890 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;
+}
+.tcheck input:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.tbody{flex:1;min-width:0}
+.ttext{font-size:13.5px;font-weight:600;line-height:1.5;color:var(--ink);word-break:break-word}
+.tmeta{margin-top:2px;font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:0}
+.todo.done .ttext{text-decoration:line-through;color:#AFA396}
+.todo.done{background:#FCFAF6}
+.tdel{
+  margin-left:auto;flex:0 0 auto;border:0;background:transparent;color:#C6BAA9;font-size:17px;line-height:1;
+  padding:1px 5px 3px;border-radius:7px;transition:.15s;
+}
+.tdel:hover{background:#F7EEE8;color:#A96A6A}
+.tdel:focus-visible{outline:2px solid var(--brown);outline-offset:1px}
+.todo-empty{
+  padding:20px 14px;border-radius:14px;border:1px dashed #E6DAC7;background:#FDFAF4;
+  text-align:center;font-size:12.5px;font-weight:600;color:var(--ink3);line-height:1.7;
+}
+
 /* ---------- toast ---------- */
 @media (hover:none){
   .op .del{opacity:1;color:#C0B4A3}
@@ -569,6 +690,23 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .pin{font-size:9.5px;padding:4px 7px;gap:4px;letter-spacing:-.03em;box-shadow:0 4px 12px rgba(96,76,50,.22)}
   .pin:before{width:5px;height:5px;flex-basis:5px;box-shadow:none}
   .pin em{display:none}
+  .calcard{padding:13px 10px 10px}
+  .cal-title h3{font-size:17px}
+  .cal-nav{width:27px;height:27px;flex-basis:27px;font-size:15px}
+  .cal-dow span{font-size:10.5px}
+  .cal-cell{min-height:64px;padding:3px 2px 4px;border-radius:10px;gap:1px}
+  .cal-cell .cnum{width:23px;height:23px;flex-basis:23px;font-size:12px}
+  .cpl-pill{font-size:8.5px;padding:1px 3px;border-radius:4px}
+  .cpl-pill .cpt{display:none}
+  .cmore{font-size:8.5px;padding-left:3px}
+  .cal-legend{font-size:10px;gap:4px 9px}
+  .todo-compose{flex-wrap:nowrap}
+  .todo-compose input[type=text]{flex:1 1 auto}
+  .todo-compose .btn{flex:0 0 auto;height:44px;padding:0 15px}
+  .todo-opts{gap:7px}
+  .tswatch{margin-left:auto}
+  .todo{padding:9px 9px;gap:8px}
+  .ttext{font-size:13px}
   .formgrid{grid-template-columns:1fr}
   .opform.on{grid-template-columns:1fr}
   .deptcard{padding:11px 12px}
@@ -636,6 +774,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   <div class="tabbar">
     <nav class="tabs" role="tablist" aria-label="작업기억소 부서">
       <button class="tab active" data-tab="map" role="tab" aria-selected="true">🗺️ 오피스 맵</button>
+      <button class="tab" data-tab="cal" role="tab">📅 캘린더</button>
       <button class="tab" data-tab="meet" role="tab">🏛️ 회의실</button>
       <button class="tab" data-tab="work" role="tab">🛠️ 작업실</button>
       <button class="tab" data-tab="archive" role="tab">📦 보관함</button>
@@ -669,6 +808,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
         <button class="pin" data-tab="work" style="left:70%;top:39%">🛠️ 작업실 <em>제작</em></button>
         <button class="pin" data-tab="transfer" style="left:86%;top:74%">🎓 편입전략실 <em>전략</em></button>
         <button class="pin" data-tab="papers" style="left:57%;top:74%">🧠 논문자료실 <em>아카이브</em></button>
+        <button class="pin" data-tab="cal" style="left:15%;top:26%">📅 캘린더 <em>일정·할 일</em></button>
       </div>
       <div class="map-foot">
         <span class="k"><i></i>방 이름을 누르면 그 부서로 이동해요</span>
@@ -698,6 +838,61 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
 
     <div class="sec-title"><h2>부서 상태</h2><span class="hint">오늘 2026.11.29 기준</span></div>
     <div class="grid g2" id="dept-status"></div>
+  </section>
+
+  <!-- ===================== CALENDAR ===================== -->
+  <section class="panel" id="panel-cal" role="tabpanel">
+    <div class="hero">
+      <span class="eyebrow">📅 캘린더</span>
+      <h2>월간 일정 · 날짜별 할 일</h2>
+      <p>날짜를 누르면 그날의 할 일 목록이 열려요. 적은 내용은 이 브라우저에만 저장되고, 공개용 페이지에서도 똑같이 동작해요.</p>
+      <div class="chips">
+        <span class="pill glass">📅 <b id="cal-chip-month">-</b></span>
+        <span class="pill">📝 이번 달 할 일 <b id="cal-chip-total">0</b></span>
+        <span class="pill green">✅ 완료 <b id="cal-chip-done">0</b></span>
+      </div>
+    </div>
+
+    <div class="card calcard" style="margin-top:14px">
+      <div class="cal-head">
+        <div class="cal-title">
+          <button class="cal-nav" id="cal-prev" aria-label="이전 달">‹</button>
+          <h3 id="cal-label" aria-live="polite">-</h3>
+          <button class="cal-nav" id="cal-next" aria-label="다음 달">›</button>
+        </div>
+        <button class="btn sm ghost" id="cal-today">오늘</button>
+      </div>
+      <div class="cal-dow" aria-hidden="true">
+        <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+      </div>
+      <div class="cal-grid" id="cal-grid" aria-label="월간 달력"></div>
+      <div class="cal-legend">
+        <span class="lg"><i class="b"></i>오늘</span>
+        <span class="lg"><i class="s"></i>선택한 날</span>
+        <span class="lg">알약은 그날 할 일 <b>최대 2개</b> · 더 있으면 <b>+N</b></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="cal-day-card">
+      <div class="calday-head">
+        <div>
+          <h3 id="cal-day-title">-</h3>
+          <p class="meta" id="cal-day-meta">할 일 0개</p>
+        </div>
+        <span class="pill glass" id="cal-day-pill" hidden>오늘</span>
+      </div>
+      <div class="todo-compose">
+        <input id="cal-input" type="text" maxlength="80" autocomplete="off" placeholder="할 일을 적고 Enter (예: 저녁 약속 확인)" aria-label="할 일 내용">
+        <button class="btn primary" id="cal-add">추가</button>
+      </div>
+      <div class="todo-opts">
+        <label class="topt">시간 <input id="cal-time" type="time" aria-label="시간 (선택)"></label>
+        <div class="tswatch" id="cal-colors" role="radiogroup" aria-label="색상 태그">
+          <span class="lab">색</span>
+        </div>
+      </div>
+      <div class="todo-list" id="cal-list" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- ===================== MEETING (group chat) ===================== -->
@@ -2580,6 +2775,206 @@ $('#cmd-clear').addEventListener('click', () => {
   if(confirm('이 브라우저에 쌓인 명령을 모두 지울까요?')){ CMD = []; LS.set('hw_office_commands', CMD); renderChat(); }
 });
 renderChat();
+
+/* ============ calendar ============ */
+const CAL_KEY = 'hw_office_cal';
+const CAL_COLORS = [
+  {id:'pink',  name:'핑크'},
+  {id:'beige', name:'베이지'},
+  {id:'mint',  name:'민트'},
+  {id:'blue',  name:'블루'}
+];
+const CAL_DOW = ['일','월','화','수','목','금','토'];
+let CAL = LS.get(CAL_KEY, {});
+if(!CAL || typeof CAL !== 'object' || Array.isArray(CAL)) CAL = {};
+let calY, calM, calSel, calC = 'pink';
+
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function calKeyOf(y, m, d){ return y + '-' + pad2(m + 1) + '-' + pad2(d); }
+function calTodayKey(){ const t = new Date(); return calKeyOf(t.getFullYear(), t.getMonth(), t.getDate()); }
+function calTodos(k){ const a = CAL[k]; return Array.isArray(a) ? a : []; }
+function calSaveCal(){ LS.set(CAL_KEY, CAL); }
+function calDayLabel(key){
+  const p = String(key).split('-');
+  if(p.length !== 3) return String(key);
+  const dt = new Date(+p[0], +p[1] - 1, +p[2]);
+  return p[0] + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 (' + CAL_DOW[dt.getDay()] + ')';
+}
+function calCells(y, m){
+  const first = new Date(y, m, 1);
+  const start = new Date(y, m, 1 - first.getDay());
+  const out = [];
+  for(let i = 0; i < 42; i++){
+    const dt = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    out.push({
+      y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate(), dow: dt.getDay(),
+      key: calKeyOf(dt.getFullYear(), dt.getMonth(), dt.getDate()),
+      inMonth: dt.getMonth() === m
+    });
+  }
+  return out;
+}
+function calStats(y, m){
+  const pref = y + '-' + pad2(m + 1) + '-';
+  let total = 0, done = 0;
+  for(const k in CAL){
+    if(k.indexOf(pref) !== 0) continue;
+    const list = calTodos(k);
+    total += list.length;
+    done += list.filter(t => t && t.done).length;
+  }
+  return {total: total, done: done};
+}
+function calAddTodo(key, text, time, color){
+  const v = String(text == null ? '' : text).trim();
+  if(!v) return null;
+  const item = {
+    id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    text: v.slice(0, 80), time: String(time || '').trim(), color: color || 'pink', done: false
+  };
+  const arr = calTodos(key).slice();
+  arr.push(item);
+  CAL[key] = arr;
+  calSaveCal();
+  return item;
+}
+function calToggleTodo(key, id){
+  const arr = calTodos(key);
+  for(let i = 0; i < arr.length; i++){
+    if(arr[i].id === id){ arr[i].done = !arr[i].done; calSaveCal(); return arr[i]; }
+  }
+  return null;
+}
+function calDelTodo(key, id){
+  const arr = calTodos(key);
+  const next = arr.filter(t => t.id !== id);
+  if(next.length) CAL[key] = next; else delete CAL[key];
+  calSaveCal();
+  return next.length !== arr.length;
+}
+function calRenderColors(){
+  const box = $('#cal-colors');
+  if(!box) return;
+  box.innerHTML = '<span class="lab">색</span>' + CAL_COLORS.map(c =>
+    `<button type="button" class="tsw${c.id === calC ? ' on' : ''}" data-c="${c.id}" role="radio" aria-checked="${c.id === calC ? 'true' : 'false'}" aria-label="${c.name} 태그" title="${c.name}"></button>`
+  ).join('');
+}
+function calRenderGrid(){
+  const box = $('#cal-grid');
+  if(!box) return;
+  const today = calTodayKey();
+  box.innerHTML = calCells(calY, calM).map(c => {
+    const list = c.inMonth ? calTodos(c.key) : [];
+    const pills = list.slice(0, 2).map(t =>
+      `<i class="cpl-pill ${esc(t.color || 'pink')}${t.done ? ' done' : ''}">${t.time ? '<span class="cpt">' + esc(t.time) + '</span>' : ''}${esc(t.text)}</i>`
+    ).join('');
+    const more = list.length > 2 ? `<em class="cmore">+${list.length - 2}</em>` : '';
+    const cls = ['cal-cell'];
+    if(c.dow === 0) cls.push('sun');
+    if(c.dow === 6) cls.push('sat');
+    if(!c.inMonth) cls.push('out');
+    if(c.key === today) cls.push('today');
+    if(c.key === calSel) cls.push('sel');
+    const extra = list.length ? ` · 할 일 ${list.length}개` : '';
+    return `<button class="${cls.join(' ')}" data-date="${c.key}" aria-pressed="${c.key === calSel ? 'true' : 'false'}" aria-label="${esc(calDayLabel(c.key))}${extra}">` +
+      `<span class="cnum">${c.d}</span><span class="cpl">${pills}${more}</span></button>`;
+  }).join('');
+  const lab = $('#cal-label');
+  if(lab) lab.textContent = calY + '년 ' + (calM + 1) + '월';
+  const st = calStats(calY, calM);
+  const cm = $('#cal-chip-month'), ct = $('#cal-chip-total'), cd = $('#cal-chip-done');
+  if(cm) cm.textContent = calY + '년 ' + (calM + 1) + '월';
+  if(ct) ct.textContent = st.total;
+  if(cd) cd.textContent = st.done;
+}
+function calRenderDay(){
+  const key = calSel, list = calTodos(key);
+  const title = $('#cal-day-title');
+  if(title) title.textContent = calDayLabel(key);
+  const doneN = list.filter(t => t && t.done).length;
+  const meta = $('#cal-day-meta');
+  if(meta) meta.textContent = list.length ? `할 일 ${list.length}개 · 완료 ${doneN}개` : '아직 등록된 할 일이 없어요';
+  const pill = $('#cal-day-pill');
+  if(pill) pill.hidden = key !== calTodayKey();
+  const box = $('#cal-list');
+  if(!box) return;
+  if(!list.length){
+    box.innerHTML = '<div class="todo-empty">이 날은 아직 할 일이 없어요.<br>위에 적고 <b>Enter</b>를 누르면 바로 저장돼요.</div>';
+    return;
+  }
+  box.innerHTML = list.map(t => {
+    const id = esc(t.id);
+    return `<div class="todo${t.done ? ' done' : ''}" data-c="${esc(t.color || 'pink')}" data-id="${id}">` +
+      `<label class="tcheck"><input type="checkbox" data-tgl="${id}"${t.done ? ' checked' : ''} aria-label="${esc(t.text)} 완료 토글"></label>` +
+      `<div class="tbody"><div class="ttext">${esc(t.text)}</div>` +
+      (t.time ? `<div class="tmeta">🕒 ${esc(t.time)}</div>` : '') + `</div>` +
+      `<button class="tdel" data-del="${id}" title="삭제" aria-label="${esc(t.text)} 삭제">×</button>` +
+      `</div>`;
+  }).join('');
+}
+function calRender(){ calRenderColors(); calRenderGrid(); calRenderDay(); }
+function calShiftMonth(n){
+  const first = new Date(calY, calM + n, 1);
+  const day = Math.min(+String(calSel).split('-')[2] || 1,
+                       new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate());
+  calY = first.getFullYear(); calM = first.getMonth();
+  calSel = calKeyOf(calY, calM, day);
+  calRenderGrid(); calRenderDay();
+}
+function calGoToday(){
+  const t = new Date();
+  calY = t.getFullYear(); calM = t.getMonth(); calSel = calTodayKey();
+  calRenderGrid(); calRenderDay();
+}
+function calCommit(){
+  const inp = $('#cal-input'), tm = $('#cal-time');
+  if(!inp) return;
+  const item = calAddTodo(calSel, inp.value, tm ? tm.value : '', calC);
+  if(!item){ toast('할 일을 적어 주세요'); inp.focus(); return; }
+  inp.value = '';
+  if(tm) tm.value = '';
+  calRenderGrid(); calRenderDay();
+  inp.focus();
+  toast('할 일을 저장했어요 ✓');
+}
+(function(){
+  const t = new Date();
+  calY = t.getFullYear(); calM = t.getMonth(); calSel = calTodayKey();
+})();
+$('#cal-prev').addEventListener('click', () => calShiftMonth(-1));
+$('#cal-next').addEventListener('click', () => calShiftMonth(1));
+$('#cal-today').addEventListener('click', calGoToday);
+$('#cal-add').addEventListener('click', calCommit);
+$('#cal-input').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); calCommit(); }
+});
+$('#cal-grid').addEventListener('click', e => {
+  const c = e.target.closest('[data-date]');
+  if(!c) return;
+  const p = c.dataset.date.split('-');
+  calSel = c.dataset.date; calY = +p[0]; calM = +p[1] - 1;
+  calRenderGrid(); calRenderDay();
+});
+$('#cal-colors').addEventListener('click', e => {
+  const s = e.target.closest('.tsw');
+  if(!s) return;
+  calC = s.dataset.c;
+  calRenderColors();
+});
+$('#cal-list').addEventListener('change', e => {
+  const cb = e.target.closest('[data-tgl]');
+  if(!cb) return;
+  calToggleTodo(calSel, cb.dataset.tgl);
+  calRenderGrid(); calRenderDay();
+});
+$('#cal-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if(!b) return;
+  calDelTodo(calSel, b.dataset.del);
+  calRenderGrid(); calRenderDay();
+  toast('할 일을 지웠어요');
+});
+calRender();
 
 /* focus ring for keyboard */
 document.addEventListener('keydown', e => { if(e.key === 'Tab') document.body.classList.add('kbd'); });
