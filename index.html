@@ -1066,7 +1066,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
     <ol>
       <li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>에 구글 계정으로 로그인해요.</li>
       <li><b>Create API key</b>를 눌러 무료 키를 만들어요 (카드 등록 없음).</li>
-      <li>만들어진 <b>AIza…</b> 키를 복사해 아래에 붙여 넣어요.</li>
+      <li>만들어진 <b>AIza…</b> 키를 복사해 아래에 붙여 넣어요. (공백·줄바꿈이나 안내문이 같이 딸려 와도 키만 골라 저장해요)</li>
     </ol>
     <p class="mkeyhint" id="gm-keyhint" hidden></p>
     <div class="mfield">
@@ -1668,8 +1668,15 @@ GM_ROOMS.forEach(r => {
 });
 const gmSave = () => LS.set(GM_STORE, GM);
 
+/* 붙여넣은 값을 그대로 믿지 않는다: 공백·줄바꿈·보이지 않는 문자를 걷어내고,
+   안내문에 섞여 들어온 AIza… 키만 있으면 그 키만 뽑아낸다. */
+function gmCleanKey(raw){
+  const s = String(raw || '').replace(/[\s\u200B-\u200D\uFEFF]+/g, '');
+  const m = s.match(/AIza[A-Za-z0-9_\-]{20,}/);
+  return m ? m[0] : s;
+}
 function gmKey(){
-  try{ return String(localStorage.getItem(GM_KEYNAME) || '').trim(); }catch(e){ return ''; }
+  try{ return gmCleanKey(localStorage.getItem(GM_KEYNAME) || ''); }catch(e){ return ''; }
 }
 function gmMask(k){ return k.length <= 8 ? '••••••••' : k.slice(0,4) + '••••••••' + k.slice(-4); }
 function gmKeyBadge(){
@@ -1939,12 +1946,16 @@ $('#gm-keybtn').addEventListener('click', gmOpenKey);
 $('#gm-modal-close').addEventListener('click', gmCloseKey);
 $('#gm-key-save').addEventListener('click', () => {
   const inp = $('#gm-key'); if(!inp) return;
-  const v = String(inp.value || '').trim();
+  const raw = String(inp.value || '');
+  const v = gmCleanKey(raw);
+  if(!v){ toast('키를 붙여 넣어 주세요. AIza로 시작하는 키예요'); return; }
   if(v.length < 20){ toast('키가 너무 짧아요. AIza로 시작하는 키를 붙여 넣어 주세요'); return; }
-  if(!/^[A-Za-z0-9_\-]+$/.test(v)){ toast('키 형식이 아니에요. 공백 없이 다시 붙여 넣어 주세요'); return; }
+  if(!/^[A-Za-z0-9_\-]+$/.test(v)){ toast('키 형식이 아니에요. AIza로 시작하는 키만 붙여 넣어 주세요'); return; }
   try{ localStorage.setItem(GM_KEYNAME, v); }catch(e){ toast('이 브라우저에 키를 저장하지 못했어요'); return; }
   gmKeyBadge(); gmCloseKey();
-  toast('Gemini 키를 저장했어요. 이제 여기서 바로 대화할 수 있어요 🟢');
+  toast(raw !== v
+    ? '키에서 공백·줄바꿈·안내문을 걷어내고 저장했어요. 이제 바로 대화할 수 있어요 🟢'
+    : 'Gemini 키를 저장했어요. 이제 여기서 바로 대화할 수 있어요 🟢');
 });
 $('#gm-key-del').addEventListener('click', () => {
   if(!gmKey()){ toast('저장된 키가 없어요'); return; }
