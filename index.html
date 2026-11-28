@@ -554,20 +554,21 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
         <div class="proj">
           <div class="proj-top">
             <h3>💌 러브코어 (Love Core)</h3>
-            <span class="pill glass badge2">연재 중</span>
+            <span class="pill glass badge2">1~3호 제작 · 4~6호 기획 완료</span>
           </div>
           <div>
-            <div class="prow"><span>진행률</span><span>60%</span></div>
-            <div class="bar gl"><i style="width:60%"></i></div>
+            <div class="prow"><span>진행률</span><span>75%</span></div>
+            <div class="bar gl"><i style="width:75%"></i></div>
           </div>
-          <p class="desc">인스타 매거진. 제1호 업로드 완료, 제2·3호 카드뉴스와 빠른 릴스(18~20초)까지 완성. 다음 4~6호 기획이 대기 중이에요.</p>
+          <p class="desc">인스타 매거진. 제1호 업로드 완료, 제2·3호 카드뉴스와 빠른 릴스(18~20초)까지 완성. 제4~6호 기획과 표지 카피 후보·슬라이드 구성안까지 확정됐고, 4호 원고부터 제작이에요.</p>
           <div class="files">
-            <span class="file">lovecore-v2-reels.mp4</span>
-            <span class="file">lovecore-v3-reels.mp4</span>
+            <span class="file">love-core/vol-4-to-6-plan.md</span>
             <span class="file">lovecore-v2-01~06.png</span>
             <span class="file">lovecore-v3-01~08.png</span>
+            <span class="file">lovecore-v2-reels.mp4</span>
+            <span class="file">lovecore-v3-reels.mp4</span>
           </div>
-          <div class="next"><b>다음</b><span>4호 '이색 데이트' 원고 · 5호 자이가르닉 · 6호 도파민→옥시토신</span></div>
+          <div class="next"><b>다음</b><span>4호 '이색 데이트' 카드 제작 (12월 첫 주) · 5·6호는 12월 17일 접수 이후</span></div>
         </div>
       </article>
 
@@ -833,7 +834,7 @@ const membersOf  = dept => MEMBERS.filter(m => m.dept === dept);
 const memberTag  = m => m ? m.emo + ' ' + m.name : '';
 
 const SEED = {
-  ver: 2,
+  ver: 3,
   depts: {chief:true, studio:true, transfer:true, papers:true, postype:true},
   agendas: [
     {
@@ -872,6 +873,25 @@ const SEED = {
         {dept:'papers',   mem:'daram',  text:'그 메모랑 논문 후보, 요강 공고를 한 파일로 묶어 두면 접수 주에 찾을 일이 없어요.', time:'11-28 09:33'}
       ],
       conclusion: ''
+    },
+    {
+      id: 'seed3',
+      title: '연애코어 제4~6호 기획 회의',
+      status: '진행 중',
+      date: '2026-11-28',
+      opinions: [
+        {dept:'studio', mem:'yeondu', text:'4~6호는 잡아 둔 라인업 그대로 갑니다. 4호 이색 데이트, 5호 끝맺지 못한 썸, 6호 도파민→옥시토신이에요. 4호 표지는 ‘우리 사이가 심심한 게 아니라 코스가 심심한 거야’로 밀어 볼게요. 상대가 아니라 반복을 지목하는 카피라 저장이 붙어요.', time:'11-28 13:52'},
+        {dept:'papers', mem:'mumu',   text:'4호 근거는 아론 팀 2000년 JPSP 실험이에요. 커플에게 7분짜리 과제를 줬는데, 서로 손목을 묶고 매트 장애물을 넘는 새로움 조건에서만 관계 만족도가 올랐어요. 36질문 연구(1997)를 같이 넣으면 코스에 질문 카드를 붙이는 근거가 돼요.', time:'11-28 13:55'},
+        {dept:'studio', mem:'bori',   text:'4호는 3호 필름 톤 그대로 가되 낮 자연광으로 갈게요. 5호는 밤, 6호는 1호 크림 톤으로 회귀. 세 호를 나란히 놓으면 낮–밤–크림으로 리듬이 생겨요. 릴스는 18~20초 기준 유지합니다.', time:'11-28 13:57'},
+        {dept:'studio', mem:'yeondu', text:'5호는 각도를 하나 꺾을게요. 자이가르닉 효과를 그대로 쓰면 흔한 심리 계정이랑 똑같아져요. 2025년 메타분석에서 미완결 과업의 회상 이득이 사라졌다는 걸 3장에 깔고, 4장에서 ‘남은 건 재개 충동’으로 뒤집으면 저장이 붙어요.', time:'11-28 13:59'},
+        {dept:'papers', mem:'mumu',   text:'그 메타분석 맞아요. 59편을 모아서 효과크기 d=0.15, 사실상 차이가 없었고 다시 하려는 경향(오브시안키나)만 살아남았어요. 여기에 휫처치 2011년 실험 — 상대 마음을 모를 때 가장 끌리고 가장 많이 생각한다 — 을 붙이면 썸이 길어지는 이유가 설명돼요.', time:'11-28 14:01'},
+        {dept:'studio', mem:'bori',   text:'5호 메신저 화면은 제가 직접 그린 목업으로 갈게요. 실제 카톡 캡처는 한 장도 안 씁니다.', time:'11-28 14:02'},
+        {dept:'studio', mem:'yeondu', text:'6호는 ‘마음이 식었다’로 결론 내리기 전에 세 시스템을 먼저 보여줄게요. 도파민은 좋아함이 아니라 원함이라서, 익숙해지면 조용해지는 게 정상이라는 걸 깔고 가면 ‘식은 게 아니라 단계가 바뀐 것’이 자연스럽게 붙어요.', time:'11-28 14:04'},
+        {dept:'papers', mem:'mumu',   text:'6호 근거는 피셔 2002년 세 시스템, 버리지·로빈슨 1998년 유인 동기, 아세베도 2012년이에요. 평균 21년 결혼한 17명의 배우자 얼굴에 보상 영역이 아직 켜져 있었고 애착 영역도 같이 켜졌어요. 편안함은 식은 자리가 아니라 다른 시스템이라는 축이 서요.', time:'11-28 14:05'},
+        {dept:'transfer', mem:'yeou', text:'제작 순서만 맞춰 주세요. 12월 10일 원서접수 전엔 4호까지만 하고, 5·6호는 17일 접수 끝난 뒤예요. 원고는 지금 다 써 두고 손만 안 대면 돼요.', time:'11-28 14:06'},
+        {dept:'chief', mem:'jichan',  text:'정리하면 4호는 12월 첫 주, 5·6호는 접수 끝난 뒤입니다. 연두는 원고 세 편 다 올려 두고, 보리는 표지 배경만 미리 뽑아 두세요. 표지 카피를 고르는 일만 남깁니다.', time:'11-28 14:07'}
+      ],
+      conclusion: ''
     }
   ]
 };
@@ -888,7 +908,13 @@ if(MTG.ver !== SEED.ver){
   const seedIds = new Set(SEED.agendas.map(a => a.id));
   const fresh = JSON.parse(JSON.stringify(SEED.agendas)).map(a => {
     const old = prev.get(a.id);
-    if(old && (old.conclusion || '').trim()) a.conclusion = old.conclusion;
+    if(!old) return a;
+    // 결론은 사용자가 쓴 그대로 남긴다
+    if((old.conclusion || '').trim()) a.conclusion = old.conclusion;
+    // 사용자가 직접 더한 의견도 남긴다 (초기 의견과 같은 문장은 중복 제외)
+    const seeded = new Set(a.opinions.map(o => o.text));
+    const extra = (old.opinions || []).filter(o => !seeded.has(o.text));
+    if(extra.length) a.opinions = a.opinions.concat(extra);
     return a;
   });
   const mine = MTG.agendas.filter(a => !seedIds.has(a.id));
