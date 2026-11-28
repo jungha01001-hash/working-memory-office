@@ -345,6 +345,78 @@ button.mchip:hover{background:#FFFDF8;border-color:#E2D2B9;transform:translateY(
 .composer textarea:focus{outline:none;border-color:#C9AE8C;background:#fff;box-shadow:0 0 0 3px rgba(166,124,82,.09)}
 .chat-empty{text-align:center;padding:30px 16px;color:var(--ink3);font-size:13px;font-weight:600;background:#FCF9F3;border:1px dashed #E8DDCB;border-radius:16px}
 
+/* ---------- archive ---------- */
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.acard{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-s);transition:transform .16s, box-shadow .2s}
+.acard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.acard .ah{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.acard .ano{font-size:10.5px;font-weight:800;color:#9A8A74;background:#F7F2E9;border:1px solid #EDE4D5;border-radius:7px;padding:2px 7px;letter-spacing:.02em}
+.acard .ah .pill{margin-left:auto}
+.acard h3{margin:0;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.4}
+.acard .kind{font-size:11.5px;font-weight:800;color:#8A6B44;letter-spacing:-.01em}
+.acard .sum{margin:0;font-size:12.5px;line-height:1.62;color:var(--ink2)}
+.acard dl.am{display:grid;grid-template-columns:52px 1fr;gap:2px 8px;margin:0;font-size:11.5px}
+.acard dl.am dt{color:var(--ink3);font-weight:800}
+.acard dl.am dd{margin:0;color:var(--ink2);font-weight:600;line-height:1.5}
+.acard .afoot{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line2);flex-wrap:wrap}
+button.file{cursor:pointer;transition:transform .16s, background .18s, border-color .18s}
+button.file:hover{background:#FFFDF8;border-color:#E2D2B9;transform:translateY(-1px);color:#6A5B47}
+.abtn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid #E5D2AE;background:#FFFBF3;font-size:11.5px;font-weight:800;color:#8A6B44;transition:.18s}
+.abtn:hover{background:#FBF2E1;transform:translateY(-1px)}
+.abtn.done{background:#EFF7EF;border-color:#D6E8D6;color:#3F7A4E}
+.abtn.alt{background:#F2F8F3;border-color:#D6E7DB;color:#3F7A4E}
+.abtn.alt:hover{background:#E9F4EC}
+.legend{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;padding:11px 13px;border-radius:14px;background:#FCFAF6;border:1px dashed #E8DCC8}
+.legend .lg-hint{font-size:11px;font-weight:600;color:var(--ink3);line-height:1.5}
+.pv{margin-top:2px;font-size:11px;color:#8A7560}
+.pv summary{cursor:pointer;font-weight:800;color:#8A6B44;font-size:11px;letter-spacing:.01em}
+.pv summary:hover{color:#6F5533}
+.pv pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:11.5px;line-height:1.65;background:#FBF8F2;border:1px solid #EFE6D6;border-radius:10px;padding:10px 11px;margin:8px 0 0;max-height:240px;overflow:auto;color:#4A4138}
+
+/* ---------- meeting summary ---------- */
+.brief{border:1px solid #E8DCC6;border-radius:16px;background:linear-gradient(180deg,#FFFEFA,#FAF4E8);padding:13px 15px 14px;margin-top:12px}
+.brief-h{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:#8A6B44;letter-spacing:-.01em;flex-wrap:wrap}
+.brief-h .bmeta{margin-left:auto;font-size:10.5px;font-weight:700;color:#B0A08A;letter-spacing:0}
+.brief ul{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.brief li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.62;color:#453D34}
+.brief .bk{flex:0 0 auto;margin-top:2px;padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:800;background:#F3E8D4;border:1px solid #E7D8BB;color:#8A6B44;white-space:nowrap;letter-spacing:.01em}
+.brief .bk.agree{background:#EEF5F1;border-color:#DAE9E0;color:#4A7A66}
+.brief .bk.ask{background:#FCEFEE;border-color:#F1DAD7;color:#A2655F}
+.brief.none p{margin:8px 0 0;font-size:12.5px;color:var(--ink3);font-weight:600}
+.toggle{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:9px 12px;border-radius:12px;border:1px dashed #E4D8C4;background:#FCFAF5;font-size:12px;font-weight:800;color:#8A7355;transition:.18s;text-align:left}
+.toggle:hover{background:#F8F2E7;border-color:#DCCBAE}
+.toggle .cv{margin-left:auto;font-size:10px;transition:transform .2s;color:#B4A28B}
+.toggle.open .cv{transform:rotate(180deg)}
+.opinions.hide{display:none}
+.dirfoot{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.dirfoot .saveflag{margin-right:auto}
+
+/* ---------- transfer strategy report ---------- */
+.report{display:flex;flex-direction:column}
+.rep-by{padding:10px 12px;border-radius:12px;background:#F7FAF8;border:1px solid #E1EDE6;font-size:11.5px;font-weight:700;color:#4A7A66;line-height:1.6}
+.rep-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 0;font-size:14px;font-weight:800;letter-spacing:-.02em}
+.rep-h .rep-hint{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:0}
+.uni-strat{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:9px}
+.us{padding:13px 14px;border-radius:15px;background:#FDFCF9;border:1px solid var(--line2)}
+.us .ush{display:flex;align-items:center;gap:7px;margin-bottom:7px;flex-wrap:wrap}
+.us .usn{font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.us .ush .pill{margin-left:auto}
+.us ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.us li{position:relative;padding-left:11px;font-size:12px;line-height:1.58;color:#4A4138}
+.us li:before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:#C9B79C}
+.us li b{font-weight:800;color:#3B342C}
+.roadmap{display:flex;flex-direction:column;gap:9px;margin:9px 0 0;padding:0;list-style:none}
+.rm{display:flex;gap:11px;align-items:flex-start;padding:12px 13px;border-radius:14px;background:#FCFAF6;border:1px solid var(--line2)}
+.rm .rmwhen{flex:0 0 82px;font-size:11.5px;font-weight:800;color:#8A6B44;letter-spacing:-.01em;line-height:1.5}
+.rm .rmbody b{display:block;font-size:12.5px;font-weight:800;color:#3B342C;margin-bottom:2px}
+.rm .rmbody p{margin:0;font-size:12px;line-height:1.6;color:var(--ink2)}
+.rm.peak{background:#FDF7EC;border-color:#EEDFC5}
+.note{margin-top:16px;padding:14px 15px;border-radius:16px;border:1px dashed #E3D3B9;background:#FDF8EE}
+.note .nh{font-size:12.5px;font-weight:800;color:#8A6B44;margin-bottom:8px}
+.note textarea{width:100%;min-height:64px;resize:vertical;padding:10px 12px;border-radius:12px;border:1px solid #E7D8BE;background:#FFFCF4;font-size:13px;line-height:1.6}
+.note textarea:focus{outline:none;border-color:#C9A878;box-shadow:0 0 0 3px rgba(166,124,82,.08)}
+.note .nthint{margin:8px 0 0;font-size:10.5px;color:#B0A493;font-weight:600}
+
 /* ---------- toast ---------- */
 @media (hover:none){
   .op .del{opacity:1;color:#C0B4A3}
@@ -365,6 +437,8 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .uni{grid-template-columns:1fr}
   .papers{grid-template-columns:1fr}
   .opinions{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr}
+  .uni-strat{grid-template-columns:1fr}
 }
 @media (max-width:600px){
   body{font-size:14.5px}
@@ -405,6 +479,10 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .bubble{max-width:92%}
   .deptrow{padding:11px 12px}
   .kv{grid-template-columns:70px 1fr;font-size:12px}
+  .rm{flex-direction:column;gap:5px}
+  .rm .rmwhen{flex:0 0 auto}
+  .brief{padding:11px 12px 12px}
+  .brief li{font-size:12px}
 }
 @media (max-width:380px){
   .tab{padding:8px 10px;font-size:12px}
@@ -431,6 +509,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
       <button class="tab active" data-tab="map" role="tab" aria-selected="true">🗺️ 오피스 맵</button>
       <button class="tab" data-tab="meet" role="tab">🏛️ 회의실</button>
       <button class="tab" data-tab="work" role="tab">🛠️ 작업실</button>
+      <button class="tab" data-tab="archive" role="tab">📦 보관함</button>
       <button class="tab" data-tab="transfer" role="tab">🎓 편입현황</button>
       <button class="tab" data-tab="papers" role="tab">🧠 논문자료정리</button>
       <button class="tab" data-tab="cmd" role="tab">💬 명령실</button>
@@ -449,6 +528,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
         <span class="pill">📚 진행 프로젝트 4</span>
         <span class="pill">🧠 보관 논문 27편</span>
         <span class="pill amber">🎓 요강 확정 1 / 4</span>
+        <span class="pill green">📦 완성 작업물 9건</span>
       </div>
     </div>
 
@@ -465,6 +545,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
         <span class="k"><i></i>방 이름을 누르면 그 부서로 이동해요</span>
         <span class="sep" style="opacity:.6">·</span>
         <span class="k">유리 회의실에서 전 부서가 만납니다</span>
+        <button class="btn sm ghost" data-tab="archive" style="margin-left:auto">📦 보관함 열기</button>
       </div>
     </div>
 
@@ -525,6 +606,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
       <p>실제 작업 폴더에 있는 결과물 기준이에요. 서랍마다 이렇게 쌓여 있어요.</p>
       <div class="chips">
         <span class="pill">완료 2</span><span class="pill amber">등록 대기 1</span><span class="pill gray">기획 예정 1</span>
+        <button class="btn sm ghost" data-tab="archive" style="margin-left:auto">📦 완성본은 보관함에 모아 뒀어요</button>
       </div>
     </div>
 
@@ -621,6 +703,32 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
     </div>
   </section>
 
+  <!-- ===================== ARCHIVE ===================== -->
+  <section class="panel" id="panel-archive" role="tabpanel">
+    <div class="hero">
+      <span class="eyebrow">📦 보관함</span>
+      <h2>지금까지 만든 것, 9건 다 모아 뒀어요</h2>
+      <p>매거진·기록책·카톡 테마까지 끝낸 작업물이에요. 승인만 나면 <b>복붙용 문구</b>나 <b>파일</b>만 눌러 바로 올릴 수 있게 준비해 뒀어요.</p>
+      <div class="chips">
+        <span class="pill">전체 9</span>
+        <span class="pill glass">러브코어 4</span>
+        <span class="pill rose">기록책 1</span>
+        <span class="pill amber">카톡 테마 3</span>
+        <span class="pill gray">기획·기타 1</span>
+      </div>
+    </div>
+
+    <div class="filters" id="a-filters" style="margin-top:14px"></div>
+    <div class="legend">
+      <span class="pill green">✅ 업로드 완료</span>
+      <span class="pill amber">🚀 최종승인 · 바로 올리기</span>
+      <span class="pill gray">📝 확인 대기 · 승인 후 배포</span>
+      <span class="lg-hint">승인 전에는 📝, 승인 뒤에는 🚀로 바꿔 둘게요. 카드의 복사 버튼을 누르면 바로 붙여넣을 문구가 클립보드에 담겨요.</span>
+    </div>
+    <div class="count" id="a-count" style="margin-top:10px"></div>
+    <div class="agrid" id="a-list"></div>
+  </section>
+
   <!-- ===================== TRANSFER ===================== -->
   <section class="panel" id="panel-transfer" role="tabpanel">
     <div class="hero">
@@ -712,8 +820,72 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
       </div>
     </div>
 
-    <div class="sec-title"><h2>전략회의 메모 보드</h2><span class="hint">대학별 지원 전략 · 강약점 · 할 일</span></div>
-    <div class="grid g2" id="strategy-board"></div>
+    <div class="sec-title"><h2>편입전략실 분석 보고서</h2><span class="hint">🦉 부엉 · 🦊 여우 · 2026.11.28</span></div>
+    <div class="card report">
+      <div class="rep-by">🦉 부엉이 4개교 공개 요강·기본계획의 일정과 기준을 맞춰 표를 만들었고, 🦊 여우가 그 위에 12월 시간 배분을 얹었습니다. 대표님은 고칠 부분만 짚어 주세요.</div>
+
+      <div class="rep-h">① 대학별 맞춤 공략 포인트 <span class="rep-hint">공개된 요강·기본계획 사실 기준</span></div>
+      <div class="uni-strat">
+        <div class="us">
+          <div class="ush"><span class="usn">충북대학교</span><span class="pill green">요강 확정 · 가장 급함</span></div>
+          <ul>
+            <li><b>12.10 09:00 ~ 12.16 18:00</b> 원서접수, <b>12.18 18:00</b> 서류 마감, <b>2027.1.18</b> 고사 — 날짜가 다 나왔으니 여기서 역산합니다.</li>
+            <li>토익은 <b>2025.03.01 이후 응시분</b>만 인정 — 제일 먼저 컷오프 해당 여부부터 체크하고, 해당되면 12월 첫 주 안에 서류 준비를 끝냅니다.</li>
+            <li>1단계 발표 2027.1.8 → 발표 뒤 고사까지 남는 열흘을 면접·전공 대비로 미리 떼어 둡니다.</li>
+          </ul>
+        </div>
+        <div class="us">
+          <div class="ush"><span class="usn">경북대학교</span><span class="pill amber">12월 초 요강 대기</span></div>
+          <ul>
+            <li>요강은 <b>12월 초</b>(작년 12.09 공고) 예상 — 나오는 즉시 토익 환산표·1단계 배수·전공/면접 비중 세 가지를 확정합니다.</li>
+            <li>통학·생활 반경이 짧은 점이 실제 이점 — 같은 노력이면 여기에 시간을 몰아주는 게 남는 장사라고 봅니다.</li>
+            <li>지금은 기본계획만 있는 상태라 일정·기준을 확정으로 다루지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="us">
+          <div class="ush"><span class="usn">부산대학교</span><span class="pill amber">12월 초 요강 대기</span></div>
+          <ul>
+            <li>요강이 나오면 <b>원서접수 마감일 기준 23개월</b> 토익 시작일이 최종 어떻게 확정되는지부터 확인합니다.</li>
+            <li>전공·면접 비중을 확인하고, 고사일이 충북대(1.18)를 비롯한 타교와 겹치는지 교차 검증합니다.</li>
+            <li>마감일이 확정되기 전에는 토익 가부를 단정하지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="us">
+          <div class="ush"><span class="usn">충남대학교</span><span class="pill gray">요강 발표 대기</span></div>
+          <ul>
+            <li>작년에는 12월 초에 확정 요강이 올라왔습니다. 공고되면 접수 기간·서류를 같은 표에 바로 채웁니다.</li>
+            <li>4개교 고사일·서류 제출일을 <b>한 장 타임라인</b>에 묶어 서류·고사 중복 충돌을 미리 막습니다.</li>
+            <li>요강이 늦게 뜰수록 접수 기간이 짧게 잡히는 경우가 있어, 공고 당일 확인을 원칙으로 합니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rep-h">② 12월 주차별 실행 로드맵 <span class="rep-hint">편입 최우선 루틴</span></div>
+      <ol class="roadmap">
+        <li class="rm peak">
+          <span class="rmwhen">12월 1~2주</span>
+          <div class="rmbody"><b>요강 연쇄 발표 + 원서접수 집중 구간 — 신규 제작은 멈춤</b>
+          <p>충북대 접수가 12.10에 열리고 경북·부산·충남 요강이 몰리는 구간입니다. 매거진·포스타입 신규 제작은 잡지 않고 공부와 원서접수에만 올인하자는 게 🦊 여우 제안입니다.</p></div>
+        </li>
+        <li class="rm">
+          <span class="rmwhen">12월 3~4주</span>
+          <div class="rmbody"><b>원서·서류 마감 뒤 고사까지 하루 블록 고정</b>
+          <p>하루를 [오전·낮: 전공·면접 집중] + [운동] + [밤 자투리: 가벼운 작업]으로 나눕니다. 밤 자투리는 매거진·테마 손보기 정도만 두고, 새 기획은 걸지 않습니다.</p></div>
+        </li>
+        <li class="rm">
+          <span class="rmwhen">1월 · 고사 주간</span>
+          <div class="rmbody"><b>충북대 고사 1.18 — 그 주는 비워 둠</b>
+          <p>이동·컨디션 몫으로 그 주를 비우고, 발표(1.8) 뒤 일정은 결과에 따라 다시 짭니다.</p></div>
+        </li>
+      </ol>
+
+      <div class="note">
+        <div class="nh">🎯 대표님 전략 조정 메모</div>
+        <textarea id="ts-note" placeholder="우리 전략에서 고칠 부분만 적어 주세요 (예: 경북대 비중을 더 키우고 싶어 / 12월 첫 주에 4호는 꼭 내고 싶어)"></textarea>
+        <div class="dirfoot"><span class="saveflag" id="ts-save">저장됨 ✓</span><button class="btn sm" id="ts-send">📋 피클에게 보내서 조정하기</button></div>
+        <p class="nthint">적은 내용은 이 브라우저에만 저장돼요. 버튼을 누르면 채팅에 붙여넣을 문구가 복사되고, 그대로 보내면 전략을 다시 짜서 반영합니다.</p>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== PAPERS ===================== -->
@@ -834,7 +1006,7 @@ const membersOf  = dept => MEMBERS.filter(m => m.dept === dept);
 const memberTag  = m => m ? m.emo + ' ' + m.name : '';
 
 const SEED = {
-  ver: 3,
+  ver: 4,
   depts: {chief:true, studio:true, transfer:true, papers:true, postype:true},
   agendas: [
     {
@@ -853,7 +1025,22 @@ const SEED = {
         {dept:'papers',   mem:'mumu',   text:'매거진 4~6호 주제(이색 데이트·자이가르닉·도파민→옥시토신)에 쓸 논문은 제가 미리 골라 둘게요. 다람이가 요약을 붙이면 연두가 바로 쓸 수 있어요.', time:'11-28 09:20'},
         {dept:'papers',   mem:'daram',  text:'아침 리서치 27편에서 후보만 뽑아 키워드로 묶어 둘게요. 연두, 필요한 태그 알려 주면 그 기준으로 정리할게요.', time:'11-28 09:21'}
       ],
-      conclusion: ''
+      summary: {
+        by: '전 부서 9명',
+        conclusion: '1차는 카톡 테마 3종, 2차는 기록책. 테마는 12월 8일에 한 번에 등록하고 9일엔 소개글만 손본다.',
+        agreed: [
+          '보리 — 테마 3종 썸네일·상세페이지 컷 제공, 8일 등록 당일 30분 검수.',
+          '연두 — 채널 소개글에서 테마와 러브코어를 한 세계관으로 묶고, 기록책은 “곧 나옴”으로만 걸기.',
+          '모찌·나비 — 웹소설은 1차에서 빼고, 소개글에 “연재 예고” 한 줄만 미리 깔기.',
+          '무무·다람 — 4~6호에 쓸 논문 후보와 키워드 태그를 미리 정리.'
+        ],
+        decide: [
+          '12월 8일 등록 · 9일 소개글 마무리로 확정해도 되는지.',
+          '웹소설 “연재 예고”를 이번 소개글에 넣을지.',
+          '기록책 맛보기 PDF를 9일로 잡아도 되는지.'
+        ]
+      },
+      directive: ''
     },
     {
       id: 'seed2',
@@ -872,7 +1059,22 @@ const SEED = {
         {dept:'postype',  mem:'nabi',   text:'웹소설은 12월 17일 접수가 끝난 뒤에 시작하죠. 그때까지 제목·로그라인만 메모해 둘게요.', time:'11-28 09:32'},
         {dept:'papers',   mem:'daram',  text:'그 메모랑 논문 후보, 요강 공고를 한 파일로 묶어 두면 접수 주에 찾을 일이 없어요.', time:'11-28 09:33'}
       ],
-      conclusion: ''
+      summary: {
+        by: '전 부서 9명',
+        conclusion: '12월 첫 주는 원서접수·서류가 최우선. 새 일은 벌이지 않고 거의 끝난 일만 마무리한다.',
+        agreed: [
+          '충북대 일정 고정 — 12.10 09:00~12.16 18:00 접수, 12.18 18:00 서류, 1.18 고사.',
+          '테마 등록은 8일에 끝내고 보리는 그날 30분만 검수. 기록책 맛보기 PDF는 9일 연두가 마무리.',
+          '아침 리서치(08:50)는 자동이라 따로 시간을 떼지 않고, 저녁 카페 마지막 20분에 논문 1편만.',
+          '웹소설은 12월 17일 접수 종료 뒤로 미루고, 그때까지 제목·로그라인만 메모.'
+        ],
+        decide: [
+          '충북대 토익 기준(2025.03.01 이후 응시분)에 맞는 응시일인지 — 재응시 계획을 세울지.',
+          '경북·부산·충남 중 어디에 시간을 더 몰아줄지 우선순위.',
+          '12월 첫 주 매거진 신규 제작을 정말 0으로 두는지.'
+        ]
+      },
+      directive: ''
     },
     {
       id: 'seed3',
@@ -891,7 +1093,22 @@ const SEED = {
         {dept:'transfer', mem:'yeou', text:'제작 순서만 맞춰 주세요. 12월 10일 원서접수 전엔 4호까지만 하고, 5·6호는 17일 접수 끝난 뒤예요. 원고는 지금 다 써 두고 손만 안 대면 돼요.', time:'11-28 14:06'},
         {dept:'chief', mem:'jichan',  text:'정리하면 4호는 12월 첫 주, 5·6호는 접수 끝난 뒤입니다. 연두는 원고 세 편 다 올려 두고, 보리는 표지 배경만 미리 뽑아 두세요. 표지 카피를 고르는 일만 남깁니다.', time:'11-28 14:07'}
       ],
-      conclusion: ''
+      summary: {
+        by: '작업실 · 논문자료실 · 편입전략실',
+        conclusion: '4호는 12월 첫 주, 5·6호는 12월 17일 접수 종료 뒤. 원고 세 편은 지금 다 써 두고 손만 안 댄다.',
+        agreed: [
+          '4호 〈코스가 심심한 거야〉 — 아론 팀 2000(7분 과제) + 36질문(1997) 근거, 낮 자연광 필름 톤.',
+          '5호 썸 — 자이가르닉 반전(2025 메타분석 d=0.15) + 휫처치 2011, 밤 톤, 메신저는 직접 그린 목업만.',
+          '6호 도파민→옥시토신 — 피셔 2002 세 시스템 + 아세베도 2012, 1호 크림 톤 회귀. 릴스는 18~20초 유지.',
+          '보리는 표지 배경만 미리 추출, 연두는 원고 세 편 다 올려 두기.'
+        ],
+        decide: [
+          '4호 표지 카피 최종안 — 추천은 “우리 사이가 심심한 게 아니라 코스가 심심한 거야”.',
+          '12월 첫 주에 4호만 낼지, 5호까지 당길지.',
+          '6호 결론 틀을 “마음이 식은 게 아니라 단계가 바뀐 것”으로 확정할지.'
+        ]
+      },
+      directive: ''
     }
   ]
 };
@@ -901,27 +1118,41 @@ if(!MTG.depts) MTG.depts = JSON.parse(JSON.stringify(SEED.depts));
 if(!Array.isArray(MTG.agendas)) MTG.agendas = JSON.parse(JSON.stringify(SEED.agendas));
 const saveMtg = () => LS.set('hw_office_meeting_v1', MTG);
 
-/* v2: 초기 안건을 ‘직원이 서로 이름 부르며 대화하는’ 형식으로 교체.
-   직접 올린 안건은 그대로 두고, 초기 안건만 새 버전으로 갈아 끼운다. */
+/* v4: 안건 카드에 ‘✨ 직원 회의 정리’ 요약과 ‘🎯 대표님 조정·명령’을 넣는다.
+   초기 안건은 새 요약으로 갈아 끼우고, 하영님이 쓴 결론·지시·의견과 직접 만든 안건은 그대로 남긴다. */
 if(MTG.ver !== SEED.ver){
   const prev = new Map(MTG.agendas.map(a => [a.id, a]));
   const seedIds = new Set(SEED.agendas.map(a => a.id));
   const fresh = JSON.parse(JSON.stringify(SEED.agendas)).map(a => {
     const old = prev.get(a.id);
     if(!old) return a;
-    // 결론은 사용자가 쓴 그대로 남긴다
-    if((old.conclusion || '').trim()) a.conclusion = old.conclusion;
+    // 대표님이 쓴 결론/조정 지시는 그대로 살린다
+    const dir = (old.directive || old.conclusion || '');
+    if(dir.trim()) a.directive = dir;
     // 사용자가 직접 더한 의견도 남긴다 (초기 의견과 같은 문장은 중복 제외)
     const seeded = new Set(a.opinions.map(o => o.text));
     const extra = (old.opinions || []).filter(o => !seeded.has(o.text));
     if(extra.length) a.opinions = a.opinions.concat(extra);
     return a;
   });
-  const mine = MTG.agendas.filter(a => !seedIds.has(a.id));
+  const mine = MTG.agendas.filter(a => !seedIds.has(a.id)).map(a => {
+    if(!a.directive && a.conclusion) a.directive = a.conclusion;
+    delete a.conclusion;
+    if(!('summary' in a)) a.summary = null;
+    return a;
+  });
   MTG.agendas = fresh.concat(mine);
   MTG.ver = SEED.ver;
   saveMtg();
 }
+/* 예전 구조(conclusion)로 남은 값은 directive로 옮기고, 빠진 키를 채운다 */
+MTG.agendas.forEach(a => {
+  if(!a.directive && a.conclusion) a.directive = a.conclusion;
+  if('conclusion' in a) delete a.conclusion;
+  if(typeof a.directive !== 'string') a.directive = '';
+  if(!('summary' in a)) a.summary = null;
+  if(!Array.isArray(a.opinions)) a.opinions = [];
+});
 
 function renderDepts(){
   const box = $('#dept-chips');
@@ -951,7 +1182,8 @@ function activeDepts(){ return DEPTS.filter(d => MTG.depts[d.id]); }
 const ROOMS = [
   {key:'chief',    tab:'cmd',      emo:'💬', name:'총괄지휘실', note:'명령실 · 지시 대기'},
   {key:'meet',     tab:'meet',     emo:'🏛️', name:'회의실',     note:'전 부서 회의'},
-  {key:'studio',   tab:'work',     emo:'🛠️', name:'작업실',     note:'4개 프로젝트 · 등록 대기 1'},
+  {key:'studio',   tab:'work',     emo:'🛠️', name:'작업실',     note:'4개 프로젝트 · 완성본은 보관함에'},
+  {key:'archive',  tab:'archive',  emo:'📦', name:'보관함',     note:'완성 작업물 9건 · 매거진·기록책·테마'},
   {key:'transfer', tab:'transfer', emo:'🎓', name:'편입전략실', note:'충북대 원서접수 D-12'},
   {key:'papers',   tab:'papers',   emo:'🧠', name:'논문자료실', note:'27편 정리 완료'},
   {key:'postype',  tab:'work',     emo:'✍️', name:'포스타입팀', note:'웹소설 기획 메모 대기'}
@@ -974,6 +1206,28 @@ function renderDeptStatus(){
     </div>`;
   }).join('');
 }
+
+/* 안건 카드 맨 위에 올리는 ‘✨ 직원 회의 정리’ */
+function briefHtml(a){
+  const s = a.summary;
+  const rows = [];
+  if(s && s.conclusion) rows.push(`<li><span class="bk">핵심 결론</span><span>${esc(s.conclusion)}</span></li>`);
+  if(s) (s.agreed || []).forEach(t => rows.push(`<li><span class="bk agree">합의 사항</span><span>${esc(t)}</span></li>`));
+  if(s) (s.decide || []).forEach(t => rows.push(`<li><span class="bk ask">대표님 결정</span><span>${esc(t)}</span></li>`));
+  if(!rows.length){
+    return `<div class="brief none">
+      <div class="brief-h">✨ 직원 회의 정리</div>
+      <p>아직 직원 정리가 없어요. 의견이 모이면 이 자리에 핵심 결론·합의·결정 필요 사항을 정리해 둘게요.</p>
+    </div>`;
+  }
+  return `<div class="brief">
+    <div class="brief-h">✨ 직원 회의 정리 <span class="bmeta">${esc(s.by || '전 부서')} · 의견 ${a.opinions.length}건</span></div>
+    <ul>${rows.join('')}</ul>
+  </div>`;
+}
+
+/* 펼쳐 둔 안건은 다시 그려도 그대로 펼쳐 진다 */
+const OPEN = new Set();
 
 function renderAgendas(){
   const wrap = $('#agendas');
@@ -999,6 +1253,8 @@ function renderAgendas(){
       const mems = membersOf(d.id).map(m => `<option value="m:${m.id}">${m.emo} ${m.name} · ${m.role}</option>`).join('');
       return `<optgroup label="${d.emo} ${d.name}">${head}${mems}</optgroup>`;
     }).join('');
+    const open = OPEN.has(a.id);
+    const tlabel = open ? '전체 토론 접기' : `전체 토론 보기 (${a.opinions.length}건)`;
     return `
     <article class="card agenda" data-ag="${i}">
       <div class="ag-head">
@@ -1006,13 +1262,21 @@ function renderAgendas(){
         <h3>${esc(a.title)}</h3>
         <div class="ag-meta">
           <span class="pill glass">${esc(a.status||'진행 중')}</span>
-          <button class="btn sm ghost" data-agcopy="${i}">📋</button>
+          <button class="btn sm ghost" data-agcopy="${i}" title="이 안건 회의록 복사">📋</button>
         </div>
       </div>
-      <div class="opinions">${ops || '<div class="empty" style="grid-column:1/-1;padding:16px">아직 의견이 없어요. 아래에서 부서 의견을 더해 보세요.</div>'}</div>
+      ${briefHtml(a)}
+      <button class="toggle ${open?'open':''}" data-toggle="${i}" aria-expanded="${open?'true':'false'}">
+        <span class="tlbl">💬 ${tlabel}</span><span class="cv">▼</span>
+      </button>
+      <div class="opinions ${open?'':'hide'}" id="ops-${i}">${ops || '<div class="empty" style="grid-column:1/-1;padding:16px">아직 의견이 없어요. 아래에서 부서 의견을 더해 보세요.</div>'}</div>
       <div class="concl">
-        <label for="cc-${i}">▸ 결론 · 다음 액션</label>
-        <textarea id="cc-${i}" data-concl="${i}" placeholder="회의 결론을 적어 두세요 (예: 12월 8일 테마 3종 등록, 9일 기록책 맛보기 PDF)">${esc(a.conclusion||'')}</textarea>
+        <label for="cc-${i}">🎯 대표님 조정 · 명령</label>
+        <textarea id="cc-${i}" data-dir="${i}" placeholder="회의 정리와 토론을 보고, 조정할 부분만 적어 주세요 (예: 4호를 둘째 주로 미루고 5호를 먼저 / 테마 등록은 8일 그대로)">${esc(a.directive||'')}</textarea>
+        <div class="dirfoot">
+          <span class="saveflag" id="dirsave-${i}">저장됨 ✓</span>
+          <button class="btn sm" data-dirsend="${i}">📋 피클에게 보내서 조정하기</button>
+        </div>
       </div>
       <div class="ag-foot">
         <button class="btn sm" data-opform="${i}">＋ 의견 추가</button>
@@ -1029,9 +1293,27 @@ function renderAgendas(){
     </article>`;
   }).join('');
 
-  // conclusion autosave
-  $$('[data-concl]', wrap).forEach(t => t.addEventListener('input', () => {
-    const i = +t.dataset.concl; MTG.agendas[i].conclusion = t.value; saveMtg();
+  // 조정·명령 autosave
+  $$('[data-dir]', wrap).forEach(t => t.addEventListener('input', () => {
+    const i = +t.dataset.dir; MTG.agendas[i].directive = t.value; saveMtg();
+    const f = $('#dirsave-' + i); f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(()=>f.classList.remove('on'), 1400);
+  }));
+  // 피클에게 보내서 조정하기
+  $$('[data-dirsend]', wrap).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.dirsend, a = MTG.agendas[i];
+    if(!(a.directive||'').trim()){ toast('🎯 조정 지시를 먼저 적어 주세요'); $('#cc-' + i).focus(); return; }
+    copyText(directiveText(a, i), '조정 요청을 복사했어요! 피클 채팅에 붙여넣어 주세요 🏛️');
+  }));
+  // 토론 접기/펼치기
+  $$('[data-toggle]', wrap).forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.toggle, a = MTG.agendas[i];
+    const box = $('#ops-' + i);
+    const open = box.classList.contains('hide');
+    box.classList.toggle('hide', !open);
+    b.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.querySelector('.tlbl').textContent = open ? '💬 전체 토론 접기' : `💬 전체 토론 보기 (${a.opinions.length}건)`;
+    if(open) OPEN.add(a.id); else OPEN.delete(a.id);
   }));
   // delete opinion
   $$('[data-del]', wrap).forEach(b => b.addEventListener('click', () => {
@@ -1075,11 +1357,25 @@ function stamp(){
 }
 function agendaText(a, i){
   let out = `■ 안건 ${i+1}. ${a.title} [${a.status||'진행 중'}]\n`;
+  const s = a.summary || {};
+  if(s.conclusion) out += `· 직원 정리(핵심 결론): ${s.conclusion}\n`;
+  (s.agreed || []).forEach(t => { out += `· 합의: ${t}\n`; });
+  (s.decide || []).forEach(t => { out += `· 결정 필요: ${t}\n`; });
   a.opinions.forEach(o => {
     const m = memberById(o.mem);
     out += `· ${deptName(o.dept)}${m ? ' (' + m.name + ')' : ''}: ${o.text}\n`;
   });
-  if((a.conclusion||'').trim()) out += `▸ 결론: ${a.conclusion.trim()}\n`;
+  if((a.directive||'').trim()) out += `▸ 대표님 지시: ${a.directive.trim()}\n`;
+  return out;
+}
+/* ‘📋 피클에게 보내서 조정하기’ — 요약 + 대표님 지시를 회의실로 보낼 문장으로 */
+function directiveText(a, i){
+  const s = a.summary || {};
+  let out = `🏛️ 작업기억소 회의실 — 조정 요청\n\n■ 안건 ${i+1}. ${a.title}\n`;
+  if(s.conclusion) out += `· 직원 정리(핵심 결론): ${s.conclusion}\n`;
+  (s.agreed || []).forEach(t => { out += `· 합의: ${t}\n`; });
+  (s.decide || []).forEach(t => { out += `· 결정 필요: ${t}\n`; });
+  out += `\n🎯 대표님 지시: ${(a.directive||'').trim()}\n\n이 지시대로 이 안건을 조정해서 회의실에 반영해 주세요. 의견이 더 필요하면 직원들끼리 다시 토론해서 정리해 두세요.`;
   return out;
 }
 function minutesText(){
@@ -1092,7 +1388,7 @@ $('#mtg-copy-top').addEventListener('click', () => copyText(minutesText(), '회�
 $('#agenda-add').addEventListener('click', () => {
   const v = $('#agenda-input').value.trim();
   if(!v){ toast('안건을 적어 주세요'); return; }
-  MTG.agendas.push({id:'a' + Date.now(), title:v, status:'진행 중', date: stamp(), opinions:[], conclusion:''});
+  MTG.agendas.push({id:'a' + Date.now(), title:v, status:'진행 중', date: stamp(), opinions:[], summary:null, directive:''});
   $('#agenda-input').value = ''; saveMtg(); renderAgendas();
   toast('새 안건을 올렸어요');
 });
@@ -1149,17 +1445,21 @@ function renderElig(){
 }
 renderElig();
 
-/* ============ strategy board ============ */
-const UNIS = ['경북대학교','부산대학교','충남대학교','충북대학교'];
-let STRAT = LS.get('hw_office_strategy', {});
-$('#strategy-board').innerHTML = UNIS.map((u,i) => `
-  <div class="card tight">
-    <div class="card-h" style="margin-bottom:7px"><h3 style="font-size:14.5px">${u}</h3><span class="pill gray" style="margin-left:auto">메모</span></div>
-    <textarea data-uni="${i}" style="width:100%;min-height:104px;resize:vertical;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#FDFBF7;font-size:12.5px;line-height:1.6" placeholder="지원 전략 · 강점 / 약점 · 할 일을 자유롭게"></textarea>
-  </div>`).join('');
-$$('[data-uni]').forEach(t => {
-  const i = t.dataset.uni; t.value = STRAT[i] || '';
-  t.addEventListener('input', () => { STRAT[i] = t.value; LS.set('hw_office_strategy', STRAT); });
+/* ============ strategy note ============ */
+const tsNote = $('#ts-note');
+tsNote.value = LS.get('hw_office_strategy_note', '');
+tsNote.addEventListener('input', () => {
+  LS.set('hw_office_strategy_note', tsNote.value);
+  const f = $('#ts-save'); f.classList.add('on'); clearTimeout(f._t); f._t = setTimeout(()=>f.classList.remove('on'), 1400);
+});
+$('#ts-send').addEventListener('click', () => {
+  const n = tsNote.value.trim();
+  const body = `🎓 편입전략실 분석 보고서 — 대표님 조정 요청\n\n`
+    + `■ 12월 우선순위: 충북대(12.10~16 접수 · 12.18 서류 · 1.18 고사) → 경북대 → 부산대 → 충남대\n`
+    + `■ 로드맵: 12월 1~2주는 신규 제작 멈추고 공부·원서접수 올인, 3~4주는 [오전·낮 전공·면접]+[운동]+[밤 자투리 가벼운 작업], 1월 고사 주간은 비움\n\n`
+    + `🎯 대표님 지시: ${n || '(아직 없음 — 위 보고서를 보고 조정해 주세요)'}\n\n`
+    + `이 지시대로 편입전략실 계획을 다시 짜서 편입현황 탭에 반영해 주세요.`;
+  copyText(body, '조정 요청을 복사했어요! 피클 채팅에 붙여넣어 주세요 🎓');
 });
 
 /* ============ papers ============ */
@@ -1227,6 +1527,287 @@ function renderPapers(){
   }).join('') : '<div class="empty">조건에 맞는 논문이 없어요. 필터를 풀어 보세요.</div>';
 }
 renderPapers();
+
+/* ============ archive ============ */
+const ARCHIVE = [
+  {
+    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 릴스',
+    title:'러브코어 제1호 · 샥터-싱어 인지평가',
+    date:'2026-11-22', spec:'4:5 · 2160×2700 PNG · 릴스 1080×1920 · 32.2초',
+    summary:'“내가 얘를 진짜 좋아하나..?” — 각성 오인과 정서 2요인으로 풀어낸 창간호. 인스타 업로드까지 끝냈어요.',
+    status:'✅ 업로드 완료', tone:'green',
+    files:['lovecore-cover1-fixed.png','lovecore-card-02~08.png','lovecore-v1-reels.mp4'],
+    ask:'러브코어 제1호 카드뉴스(lovecore-cover1-fixed.png · lovecore-card-02~08.png)와 릴스(lovecore-v1-reels.mp4)'
+  },
+  {
+    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 6장 + 빠른 릴스',
+    title:'러브코어 제2호 · 연애 전 대화 체크리스트',
+    date:'2026-11-23', spec:'4:5 · 6장 + 캡션 2종 · 릴스 18.2초',
+    summary:'연애 전에 나눠 볼 대화 12가지. 크림·검정 라인·핑크 형광펜 템플릿으로 확정한 호예요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['lovecore-v2-01~06.png','lovecore-v2-reels.mp4'],
+    ask:'러브코어 제2호 카드뉴스 6장(lovecore-v2-01~06.png)과 빠른 릴스(lovecore-v2-reels.mp4)',
+    paste:{label:'📋 인스타 캡션 복붙', key:'v2'}
+  },
+  {
+    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 빠른 릴스',
+    title:'러브코어 제3호 · 자꾸 보다 보니 정들고 좋아지는 이유',
+    date:'2026-11-23', spec:'4:5 · 8장 · 35mm 필름 에디토리얼 · 릴스 19.6초',
+    summary:'단순 노출 효과로 설명한 호. 7장 구도를 여러 번 다듬어 확정했고, 음악 캐러셀 업로드 안내까지 끝냈어요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['lovecore-v3-01~08.png','lovecore-v3-reels.mp4'],
+    ask:'러브코어 제3호 카드뉴스 8장(lovecore-v3-01~08.png)과 빠른 릴스(lovecore-v3-reels.mp4)',
+    paste:{label:'📋 인스타 캡션 복붙', key:'v3'}
+  },
+  {
+    cat:'러브코어 매거진', emo:'📝', kind:'기획안 (3호분)',
+    title:'러브코어 제4~6호 기획안',
+    date:'2026-11-28', spec:'8장 슬라이드 구성 × 3호 · 검증 출처 13건 · 릴스 18~20초',
+    summary:'4호 이색 데이트 · 5호 끝맺지 못한 썸 · 6호 도파민→옥시토신. 표지 카피 후보·보리 비주얼 메모·캡션 초안까지 담았어요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['love-core/vol-4-to-6-plan.md'],
+    ask:'러브코어 제4~6호 기획안(love-core/vol-4-to-6-plan.md)'
+  },
+  {
+    cat:'너를 만나기까지', emo:'📖', kind:'24쪽 완본 PDF',
+    title:'『너를 만나기까지』',
+    date:'2026-11-27', spec:'A5 148×210mm · 24쪽 · 300dpi · 23문항 + 에필로그',
+    summary:'커플 과거 기록책. 프롤로그 · Part 1~5 · 에필로그까지 확정한 완본이고, 표지는 book-cover-youth-v2를 썼어요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['너를-만나기까지-완본.pdf','book-cover-youth-v2.png'],
+    ask:'『너를 만나기까지』 24쪽 완본 PDF(너를-만나기까지-완본.pdf)와 표지(book-cover-youth-v2.png)',
+    paste:{label:'📋 소개 문구 복붙', key:'book'}
+  },
+  {
+    cat:'카톡 테마', emo:'🖍️', kind:'카톡 테마 + 미리보기·상세·판매글',
+    title:'카톡 테마 ① 몽글 크레용',
+    date:'2026-11-28', spec:'.ktheme · 미리보기 · 상세페이지 · 판매글 초안',
+    summary:'손으로 꼬깃꼬깃한 크레용 질감. 등록만 누르면 되는 상태까지 끝냈어요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['kitsch-crayon-theme.ktheme','kakaotalk-theme-kitsch-preview.png','kakaotalk-theme-kitsch-detail.png','kakaotalk-theme-kitsch-listing.md'],
+    ask:'몽글 크레용 테마(kitsch-crayon-theme.ktheme)와 미리보기·상세페이지·판매글 초안',
+    paste:{label:'📋 판매글 복붙', key:'kitsch'}
+  },
+  {
+    cat:'카톡 테마', emo:'🕹️', kind:'카톡 테마 + 미리보기·상세·판매글',
+    title:'카톡 테마 ② 픽셀 버블 Y2K',
+    date:'2026-11-28', spec:'.ktheme · 미리보기 · 상세페이지 · 판매글 초안',
+    summary:'Y2K 픽셀 감성의 버블 테마. 세 종 중 파일이 가장 가벼워요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['y2k-pixel-theme.ktheme','kakaotalk-theme-y2k-preview.png','kakaotalk-theme-y2k-detail.png','kakaotalk-theme-y2k-listing.md'],
+    ask:'픽셀 버블 Y2K 테마(y2k-pixel-theme.ktheme)와 미리보기·상세페이지·판매글 초안',
+    paste:{label:'📋 판매글 복붙', key:'y2k'}
+  },
+  {
+    cat:'카톡 테마', emo:'🎞️', kind:'카톡 테마 + 미리보기·상세·판매글',
+    title:'카톡 테마 ③ 필름 레터',
+    date:'2026-11-28', spec:'.ktheme · 미리보기 · 상세페이지 · 판매글 초안',
+    summary:'35mm 필름 톤 편지지 감성. 매거진 3호와 같은 톤으로 세계관을 맞췄어요.',
+    status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
+    files:['film-letter-theme.ktheme','kakaotalk-theme-film-preview.png','kakaotalk-theme-film-detail.png','kakaotalk-theme-film-listing.md'],
+    ask:'필름 레터 테마(film-letter-theme.ktheme)와 미리보기·상세페이지·판매글 초안',
+    paste:{label:'📋 판매글 복붙', key:'film'}
+  },
+  {
+    cat:'기획·기타', emo:'📊', kind:'비교 리포트',
+    title:'무료 판매 플랫폼 비교 리포트',
+    date:'2026-11-28', spec:'Markdown · 포스타입·크몽 수수료 및 등록 절차',
+    summary:'테마 3종을 어디에 올릴지 정하려고 만든 표. 수수료·노출 방식·등록 절차를 같은 기준으로 비교했어요.',
+    status:'✅ 정리 완료', tone:'green',
+    files:['kakaotalk-theme-platforms.md'],
+    ask:'무료 판매 플랫폼 비교 리포트(kakaotalk-theme-platforms.md)'
+  }
+];
+
+/* 승인 뒤 바로 복사·붙여넣기 하도록 넣어 둔 문구들 */
+const PASTE = {
+  v2: `사귀기 전에 한 번쯤 대화해 보면 좋은 12가지 💬
+
+설레는 마음도 좋지만, 막상 연애를 시작하면
+사소한 기준 차이 때문에 부딪힐 때가 많잖아요.
+
+꼭 모든 게 똑같아야 할 필요는 없어요.
+대신 “우리는 이런 부분에서 어떻게 맞출까?”를
+미리 알고 조율해 나가는 게 훨씬 중요하니까요.
+
+상대방과 어디까지 이야기해 보셨나요?
+저장해 두고 편한 날 하나씩 꺼내 보세요 🤍
+
+#연애코어 #LoveCore #사랑을파헤치다 #연애전대화 #연애체크리스트 #연애가치관 #썸 #연애심리 #커플대화 #연애공감`,
+
+  v3: `내 이상형도 아닌데, 왜 자꾸 보다 보니 정들고 좋아질까요? 👀
+
+처음엔 별생각 없이 스쳐 지나갔던 사람도
+같은 공간에서 자주 마주치다 보면
+어느 순간부터 괜히 신경 쓰이기 시작하죠.
+
+심리학에서는 이걸 ‘단순 노출 효과’라고 해요.
+우리 뇌는 낯선 대상을 경계하는 데 에너지를 많이 쓰지만,
+자주 본 것은 쉽게 읽혀서 편하게 느끼고
+그 편안함을 호감으로 착각하기 때문이에요.
+
+스펙이나 이상형 조건보다 무서운 게
+자연스러운 눈도장일지도 몰라요.
+
+분명 내 이상형이 아닌데 사랑에 빠진 적이 있나요?
+댓글로 알려주세요 🤍
+
+#연애코어 #LoveCore #사랑을파헤치다 #단순노출효과 #호감의뇌과학 #연애심리 #썸 #인간관계심리 #정드는이유 #연애공감`,
+
+  book: `『너를 만나기까지』 — 커플 기록책 (A5 · 24쪽 PDF)
+
+내가 알지 못했던 너의 계절을 묻는 책이에요.
+만나기 전의 서로를 하나씩 적어 두면, 우리가 어떻게 여기까지 왔는지가 한 권에 남아요.
+
+■ 이 책에 담은 것
+· 프롤로그 — 과거의 너를 통해 지금의 너를 알아가기
+· Part 1 작았던 나 (유년기) · 6문항
+· Part 2 나를 만든 계절 (학창 시절·성장) · 6문항
+· Part 3 사랑이라는 언어 (관계와 사랑) · 5문항
+· Part 4 너를 만나기 바로 전 · 3문항
+· Part 5 너를 만난 지금 · 3문항
+· 에필로그 — 앞으로 함께 채울 빈 페이지
+
+■ 이렇게 써요
+굿노트 같은 필기 앱에서 열어 서로 번갈아 한 문항씩 답을 적고, 다 채우면 PDF로 내보내 한 권으로 묶어 둬요.
+
+· 규격: A5(148×210mm) · 24쪽 · 300dpi
+· 형태: PDF (아이패드·굿노트 필기용)`,
+
+  kitsch: `[카톡테마] 몽글 크레용 · 손그림 크레용 곰돌이 (iOS)
+
+크림색 스케치북 위에 오일파스텔로 그린 곰돌이와 낙서 스티커.
+말풍선 테두리부터 잠금화면 암호 자리까지 하나하나 손으로 그린 아이폰 카카오톡 테마입니다.
+
+■ 이 테마에 담은 것
+· 스케치북 종이 질감 배경 + 크레용 부스러기 같은 미세한 질감
+· 손그림 곰돌이·노란 토끼 기본 프로필
+· 별·하트·꽃·무지개·구름·달·리본·체리·반짝이 낙서 스티커
+· 구성: KakaoTalkTheme.css + 이미지 62종 (2x·3x)
+
+■ 적용 방법
+1. kitsch-crayon-theme.ktheme 파일을 아이폰으로 옮깁니다 (카톡 '나에게 보내기' 또는 파일 앱)
+2. 파일을 열고 '카카오톡으로 열기' → 테마 설치
+3. 카카오톡 > 더보기(···) > 설정 > 테마 에서 '몽글 크레용' 선택
+
+■ 알아두세요
+· iOS(아이폰) 전용입니다. 안드로이드·PC 카카오톡에는 적용되지 않아요.
+· 카카오 공식 테마가 아닌 개인 제작 테마이며 카카오와 무관합니다.
+· 카카오톡 업데이트에 따라 일부 화면의 색·이미지가 조금 다르게 보일 수 있어요.
+· 모든 그림은 직접 그린 자체 아트워크입니다. 구매 후 재판매·재배포·2차 가공 판매는 금지합니다.
+· 디지털 파일 특성상 다운로드 후에는 환불이 어렵습니다. 미리보기를 꼭 확인해 주세요.
+
+가격: 3,000원 (3종 세트 5,500원)`,
+
+  y2k: `[카톡테마] 픽셀 버블 Y2K · 레트로 픽셀 크롬 (iOS)
+
+2000년대 미니홈피 감성 그대로.
+말풍선이 크롬 은색 창처럼 뜨고, 탭 아이콘은 도트로 하나하나 찍었어요.
+
+■ 이 테마에 담은 것
+· 크롬 창 말풍선 — 보낸 메시지는 실버, 받은 메시지는 라벤더 화이트
+· 아이스 블루 & 라벤더 배경 + 6px 도트 그리드
+· 19×19 픽셀 탭 아이콘 6종 (친구·채팅·지금·쇼핑·통화·더보기)
+· 잠금화면 딥 라벤더 + 하트·별·스파클·다이아 암호 불릿
+· 구성: KakaoTalkTheme.css + 이미지 62종 (2x·3x)
+
+■ 적용 방법
+1. y2k-pixel-theme.ktheme 파일을 아이폰으로 옮깁니다 (카톡 '나에게 보내기' 또는 파일 앱)
+2. 파일을 열고 '카카오톡으로 열기' → 테마 설치
+3. 카카오톡 > 더보기(···) > 설정 > 테마 에서 '픽셀 버블 Y2K' 선택
+
+■ 알아두세요
+· iOS(아이폰) 전용입니다. 안드로이드·PC 카카오톡에는 적용되지 않아요.
+· 카카오 공식 테마가 아닌 개인 제작 테마이며 카카오와 무관합니다.
+· 카카오톡 업데이트에 따라 일부 화면의 색·이미지가 조금 다르게 보일 수 있어요.
+· 모든 그림은 직접 그린 자체 아트워크입니다. 구매 후 재판매·재배포·2차 가공 판매는 금지합니다.
+· 디지털 파일 특성상 다운로드 후에는 환불이 어렵습니다. 미리보기를 꼭 확인해 주세요.
+
+가격: 1,900원 (3종 세트 5,500원)`,
+
+  film: `[카톡테마] 필름 레터 · 빈티지 필름 · 올리브/모카 (iOS)
+
+따뜻한 필름 사진과 오래된 편지지의 질감을 그대로 옮겼습니다.
+올리브·모카·에크루, 낮은 채도로 맞춘 팔레트 위에 직접 그린 얇은 라인 아이콘과 엽서 같은 잠금화면을 얹었어요.
+
+■ 이 테마에 담은 것
+· 말풍선 — 보낸 말풍선은 깊은 올리브, 받은 말풍선은 크림 종이 (이중 하이라인 테두리)
+· 배경 3종 — 친구목록·채팅방·잠금화면을 각각 다른 결로
+· 탭 아이콘 7종 — 봉투·필름 프레임·종이 쇼핑백·수화기 등 직접 그린 라인 아이콘
+· 잠금화면 — 눌러둔 꽃 위에 올리브 불릿과 종이색 키패드
+· 구성: KakaoTalkTheme.css + 이미지 62종 (2x·3x)
+
+■ 적용 방법
+1. film-letter-theme.ktheme 파일을 아이폰으로 옮깁니다 (카톡 '나에게 보내기' 또는 파일 앱)
+2. 파일을 열고 '카카오톡으로 열기' → 테마 설치
+3. 카카오톡 > 더보기(···) > 설정 > 테마 에서 '필름 레터' 선택
+
+■ 알아두세요
+· iOS(아이폰) 전용입니다. 안드로이드·PC 카카오톡에는 적용되지 않아요.
+· 카카오 공식 테마가 아닌 개인 제작 테마이며 카카오와 무관합니다.
+· 카카오톡 업데이트에 따라 일부 화면의 색·이미지가 조금 다르게 보일 수 있어요.
+· 모든 그림은 직접 그린 자체 아트워크입니다. 구매 후 재판매·재배포·2차 가공 판매는 금지합니다.
+· 디지털 파일 특성상 다운로드 후에는 환불이 어렵습니다. 미리보기를 꼭 확인해 주세요.
+
+가격: 2,300원 (3종 세트 5,500원)`
+};
+
+const A_CATS = ['전체','러브코어 매거진','너를 만나기까지','카톡 테마','기획·기타'];
+let aCat = '전체';
+
+function renderArchive(){
+  const box = $('#a-list');
+  if(!box) return;
+  const list = ARCHIVE.filter(x => aCat === '전체' || x.cat === aCat);
+  box.innerHTML = list.map(x => {
+    const n = ARCHIVE.indexOf(x);
+    return `<article class="acard">
+      <div class="ah"><span class="ano">${esc(x.cat)}</span><span class="pill ${x.tone}">${esc(x.status)}</span></div>
+      <h3>${x.emo} ${esc(x.title)}</h3>
+      <div class="kind">${esc(x.kind)}</div>
+      <p class="sum">${esc(x.summary)}</p>
+      <dl class="am">
+        <dt>완성일</dt><dd>${esc(x.date)}</dd>
+        <dt>규격</dt><dd>${esc(x.spec)}</dd>
+      </dl>
+      <div class="files">${x.files.map(f => `<button class="file" data-afile="${esc(f)}" title="이 파일을 채팅에서 다시 받기">${esc(f)}</button>`).join('')}</div>
+      ${x.paste ? `<details class="pv"><summary>👀 붙여넣을 내용 미리 보기</summary><pre>${esc(PASTE[x.paste.key])}</pre></details>` : ''}
+      <div class="afoot">
+        <button class="abtn" data-aask="${n}">📋 파일 다시 받기</button>
+        ${x.paste ? `<button class="abtn alt" data-apaste="${esc(x.paste.key)}">${esc(x.paste.label)}</button>` : ''}
+      </div>
+    </article>`;
+  }).join('');
+  $$('[data-aask]', box).forEach(b => b.addEventListener('click', async () => {
+    const x = ARCHIVE[+b.dataset.aask];
+    const ok = await copyText(`피클 채팅에서 ${x.ask} 다시 보내줘`, '복사했어요! 피클 채팅에 붙여넣으면 바로 다시 보내 줘요 📦');
+    if(!ok) return;
+    b.classList.add('done'); b.textContent = '복사됨 ✓';
+    setTimeout(() => { b.classList.remove('done'); b.textContent = '📋 파일 다시 받기'; }, 1800);
+  }));
+  $$('[data-afile]', box).forEach(b => b.addEventListener('click', () => {
+    copyText(`피클 채팅에서 ${b.dataset.afile} 다시 보내줘`, '복사했어요! 채팅에 붙여넣으면 그 파일을 다시 보내 줘요');
+  }));
+  $$('[data-apaste]', box).forEach(b => b.addEventListener('click', async () => {
+    const ok = await copyText(PASTE[b.dataset.apaste], '복사했어요! 올릴 곳에 그대로 붙여넣으면 돼요 📋');
+    if(!ok) return;
+    const label = b.textContent; b.classList.add('done'); b.textContent = '복사됨 ✓';
+    setTimeout(() => { b.classList.remove('done'); b.textContent = label; }, 1800);
+  }));
+}
+function renderArchiveFilters(){
+  const f = $('#a-filters');
+  if(!f) return;
+  f.innerHTML = A_CATS.map(c => {
+    const n = c === '전체' ? ARCHIVE.length : ARCHIVE.filter(x => x.cat === c).length;
+    return `<button class="fchip ${c===aCat?'on':''}" data-acat="${esc(c)}">${esc(c)} ${n}</button>`;
+  }).join('');
+  $$('[data-acat]', f).forEach(b => b.addEventListener('click', () => {
+    aCat = b.dataset.acat; renderArchiveFilters(); renderArchive();
+  }));
+  $('#a-count').textContent = `${aCat === '전체' ? ARCHIVE.length : ARCHIVE.filter(x => x.cat === aCat).length}건 / 전체 ${ARCHIVE.length}건`;
+}
+renderArchiveFilters(); renderArchive();
 
 /* ============ command room ============ */
 $('#quick-chips').innerHTML = `
