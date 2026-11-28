@@ -360,6 +360,21 @@ button.mchip:hover{background:#FFFDF8;border-color:#E2D2B9;transform:translateY(
 .gm-status:hover{background:#EAF3E2;transform:translateY(-1px)}
 .gm-status.off{background:#F8F4EC;border-color:#E7DCCB;color:#9A8C79}
 .gm-status.off:hover{background:#F2ECE1}
+/* thin usage bar under the chat header — browser-side estimate, not an official figure */
+.gm-usage{padding:9px 17px 10px;border-bottom:1px solid #F0E4D2;background:#FFFCF7}
+.gm-usage-top{display:flex;align-items:center;gap:9px;min-width:0;font-size:11px;font-weight:800;color:#96876F;white-space:nowrap}
+.gm-usage-lab{flex:0 1 auto;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.gm-usage-lab b{font-weight:800;color:#6B5B48}
+.gm-usage-track{flex:1 1 auto;min-width:40px;height:6px;border-radius:99px;background:#EFE5D6;box-shadow:inset 0 1px 2px rgba(150,120,80,.12);overflow:hidden}
+.gm-usage-track i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#A8CDA2,#71A96C);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.gm-usage.warn .gm-usage-track i{background:linear-gradient(90deg,#EFD08A,#DCA83F)}
+.gm-usage.hot .gm-usage-track i{background:linear-gradient(90deg,#E7A791,#D2664C)}
+.gm-usage-foot{display:flex;align-items:baseline;gap:10px;margin-top:5px}
+.gm-usage-note{flex:1 1 auto;min-width:0;font-size:10px;font-weight:600;color:#B6A78F;line-height:1.45}
+.gm-usage-link{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#8A7355;text-decoration:none;border-bottom:1px dotted #D8C4A6;white-space:nowrap}
+.gm-usage-link:hover{color:#5C5044;border-bottom-color:#B08562}
+.gm-usage.off .gm-usage-track{background:#F3EDE3}
+.gm-usage.off .gm-usage-lab{color:#B0A28C}
 .gm-rooms{display:flex;gap:7px;padding:12px 16px 0;flex-wrap:wrap}
 .gm-room{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid #EADCC6;background:#FFFDF8;font-size:12.5px;font-weight:800;color:#8A7355;transition:.16s;white-space:nowrap}
 .gm-room em{font-style:normal;font-size:10.5px;font-weight:800;color:#B7A48B}
@@ -574,6 +589,12 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .gm-ttl b{font-size:14.5px}
   .gm-ttl span{font-size:10.5px}
   .gm-status{font-size:10.5px;padding:6px 10px;gap:4px}
+  .gm-usage{padding:8px 13px 9px}
+  .gm-usage-top{gap:7px;font-size:10.5px}
+  .gm-usage-tok{display:none}
+  .gm-usage-foot{gap:7px;margin-top:4px}
+  .gm-usage-link{font-size:10px}
+  .gm-usage-note{font-size:9.5px}
   .gm-rooms{padding:10px 12px 0;gap:6px}
   .gm-room{padding:8px 11px;font-size:11.5px;gap:4px}
   .gm-line{padding:9px 14px 7px}
@@ -688,6 +709,17 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
           <span>5개 부서 · 직원 9명이 대기 중</span>
         </div>
         <button class="gm-status off" id="gm-keybtn" title="Gemini API 키 설정"><span id="gm-keylabel">⚪ 키 미설정</span></button>
+      </div>
+
+      <div class="gm-usage" id="gm-usage" title="이 브라우저에서 오늘 보낸 요청 수를 무료 기준(하루 250회)으로 나눈 추정치예요. 모델·계정마다 무료 한도가 달라서, 정확한 잔여량은 Google AI Studio에서 확인해 주세요.">
+        <div class="gm-usage-top">
+          <span class="gm-usage-lab" id="gm-usage-lab">📊 오늘 <b id="gm-usage-req">0</b>회 · 약 <b id="gm-usage-pct">0%</b><span class="gm-usage-tok" id="gm-usage-tok"></span></span>
+          <span class="gm-usage-track" id="gm-usage-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="오늘 무료 Gemini 사용량 추정치"><i id="gm-usage-fill"></i></span>
+        </div>
+        <div class="gm-usage-foot">
+          <span class="gm-usage-note" id="gm-usage-note">250회 기준 추정치 · 정확한 잔여량은 AI Studio에서 확인</span>
+          <a class="gm-usage-link" id="gm-usage-link" href="https://aistudio.google.com/usage" target="_blank" rel="noopener noreferrer">AI Studio 사용량 ↗</a>
+        </div>
       </div>
 
       <div class="gm-rooms" id="gm-rooms" role="tablist" aria-label="단톡방 방 선택">
@@ -1687,6 +1719,69 @@ function gmKeyBadge(){
   btn.classList.toggle('off', !k);
   lab.textContent = k ? '🟢 AI 연결됨' : '⚪ 키 미설정';
   btn.title = k ? '연결됨 · 키 변경이나 삭제' : 'Gemini API 키를 넣어 주세요';
+  gmUsageRender();
+}
+
+/* 무료 Gemini 사용량 (추정): 구글은 남은 한도를 API로 내려주지 않는다.
+   그래서 이 브라우저가 오늘 보낸 요청 수와 응답의 총 토큰 수만 세어 localStorage에 모으고,
+   참고 기준치로 나눈 값을 게이지로 보여 준다. 날짜(Asia/Seoul)가 바뀌면 자동으로 0부터 다시 센다. */
+const GM_USAGE_STORE = 'hw_office_usage_v1';
+const GM_USAGE_RPD = 250;   /* gemini-2.5-flash 무료 등급의 하루 요청 수 참고값 (계정·모델마다 다름) */
+function gmToday(){
+  /* Asia/Seoul = UTC+9 (서머타임 없음) */
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  return d.getUTCFullYear() + '-' + gmPad(d.getUTCMonth() + 1) + '-' + gmPad(d.getUTCDate());
+}
+function gmUsageRead(){
+  const day = gmToday();
+  let u = null;
+  try{ u = JSON.parse(localStorage.getItem(GM_USAGE_STORE) || 'null'); }catch(e){ u = null; }
+  if(!u || typeof u !== 'object' || u.day !== day) u = {day:day, req:0, ok:0, tok:0};
+  if(!(u.req >= 0)) u.req = 0;
+  if(!(u.ok >= 0)) u.ok = 0;
+  if(!(u.tok >= 0)) u.tok = 0;
+  return u;
+}
+function gmUsageSave(u){
+  try{ localStorage.setItem(GM_USAGE_STORE, JSON.stringify(u)); }catch(e){}
+}
+function gmUsageBump(reqs, tokens, ok){
+  const u = gmUsageRead();
+  u.req += (reqs || 0);
+  u.tok += (tokens || 0);
+  if(ok) u.ok += 1;
+  gmUsageSave(u);
+  gmUsageRender(u);
+  return u;
+}
+function gmUsagePct(u){
+  const n = u && u.req > 0 ? u.req : 0;
+  if(!n) return 0;
+  return Math.min(100, Math.max(1, Math.round(n / GM_USAGE_RPD * 100)));
+}
+function gmTokText(n){
+  if(!(n > 0)) return '';
+  if(n >= 1000000) return (Math.round(n / 100000) / 10) + 'M 토큰';
+  if(n >= 1000) return (Math.round(n / 100) / 10) + 'k 토큰';
+  return Math.round(n) + ' 토큰';
+}
+function gmUsageRender(u){
+  try{
+    u = u || gmUsageRead();
+    const pct = gmUsagePct(u), tok = gmTokText(u.tok);
+    const row = $('#gm-usage'), fill = $('#gm-usage-fill'), track = $('#gm-usage-track');
+    const reqEl = $('#gm-usage-req'), pctEl = $('#gm-usage-pct'), tokEl = $('#gm-usage-tok');
+    if(reqEl) reqEl.textContent = String(u.req);
+    if(pctEl) pctEl.textContent = pct + '%';
+    if(tokEl) tokEl.textContent = tok ? ' · ' + tok : '';
+    if(fill) fill.style.width = pct + '%';
+    if(track) track.setAttribute('aria-valuenow', String(pct));
+    if(row){
+      row.classList.toggle('warn', pct >= 50 && pct < 80);
+      row.classList.toggle('hot', pct >= 80);
+      row.classList.toggle('off', !gmKey());
+    }
+  }catch(e){}
 }
 function gmOpenKey(){
   const m = $('#gm-modal'); if(!m) return;
@@ -1860,9 +1955,11 @@ async function gmAsk(text, room, hist){
   };
   const models = [GM_MODEL, GM_MODEL_FB];
   let err = null;
+  /* 모델 폴백까지 포함해 실제로 나간 요청을 모두 오늘 사용량에 센다 */
   for(let i = 0; i < models.length; i++){
     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + models[i] + ':generateContent';
     let r;
+    gmUsageBump(1, 0, false);
     try{
       r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json', 'x-goog-api-key':key}, body: JSON.stringify(body)});
     }catch(e){ err = {kind:'net', msg:(e && e.message) || ''}; continue; }
@@ -1876,7 +1973,9 @@ async function gmAsk(text, room, hist){
     try{ data = await r.json(); }catch(e){ err = {kind:'parse'}; continue; }
     const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
     const out = parts.map(p => p.text || '').join('').trim();
-    if(out) return {ok:true, text:out, model:models[i]};
+    const um = data && data.usageMetadata;
+    const usedTok = um && typeof um.totalTokenCount === 'number' && um.totalTokenCount > 0 ? um.totalTokenCount : 0;
+    if(out){ gmUsageBump(0, usedTok, true); return {ok:true, text:out, model:models[i]}; }
     err = {kind:'empty'};
   }
   return {ok:false, err:err};
@@ -1983,7 +2082,7 @@ document.addEventListener('keydown', e => {
   const m = $('#gm-modal');
   if(e.key === 'Escape' && m && m.classList.contains('on')) gmCloseKey();
 });
-gmKeyBadge(); gmRender();
+gmKeyBadge(); gmRender(); gmUsageRender();
 
 /* ============ webnovel ============ */
 const WN = LS.get('hw_office_webnovel', {title:'', genre:'', log:'', note:''});
