@@ -530,7 +530,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
         <span class="pill">📚 진행 프로젝트 3</span>
         <span class="pill">🧠 보관 논문 27편</span>
         <span class="pill amber">🎓 요강 확정 1 / 4</span>
-        <span class="pill green">📦 완성 작업물 5건</span>
+        <span class="pill green">📦 완성 작업물 6건</span>
       </div>
     </div>
 
@@ -637,22 +637,24 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
       <article class="card">
         <div class="proj">
           <div class="proj-top">
-            <h3>💌 러브코어 (Love Core)</h3>
-            <span class="pill glass badge2">1~3호 업로드 완료 · 4~6호 기획 완료</span>
+            <h3>💌 러브 코어 (Love Core)</h3>
+            <span class="pill green badge2">1~3호 업로드 · 4호 최종승인</span>
           </div>
           <div>
             <div class="prow"><span>진행률</span><span>75%</span></div>
             <div class="bar gl"><i style="width:75%"></i></div>
           </div>
-          <p class="desc">인스타 매거진. 제1~3호 업로드 완료 — 2·3호는 카드뉴스와 빠른 릴스(18~20초)까지 붙여 내보냈어요. 제4~6호 기획과 표지 카피 후보·슬라이드 구성안까지 확정됐고, 4호 원고부터 제작이에요.</p>
+          <p class="desc">인스타 매거진. 제1~3호 업로드 완료 — 2·3호는 카드뉴스와 빠른 릴스(18~20초)까지 붙여 내보냈어요. 제4호 〈더 이상 두근거리지 않아.. 나 마음이 식은 건가?〉는 최종 승인까지 끝나 보관함에서 올리기만 하면 되고, 5호는 ‘편안해서 졸린 이유’ 편으로 예고를 걸었어요.</p>
           <div class="files">
             <span class="file">love-core/vol-4-to-6-plan.md</span>
             <span class="file">lovecore-v2-01~06.png</span>
             <span class="file">lovecore-v3-01~08.png</span>
             <span class="file">lovecore-v2-reels.mp4</span>
             <span class="file">lovecore-v3-reels.mp4</span>
+            <span class="file">lovecore-v4-01~08.png</span>
+            <span class="file">lovecore-v4-reels.mp4</span>
           </div>
-          <div class="next"><b>다음</b><span>4호 '이색 데이트' 카드 제작 (12월 첫 주) · 5·6호는 12월 17일 접수 이후</span></div>
+          <div class="next"><b>다음</b><span>5호: 남자친구가 나랑만 있으면 피곤해해 ㅠ (편안해서 졸린 이유) · 12월 17일 접수 이후</span></div>
         </div>
       </article>
 
@@ -693,11 +695,11 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   <section class="panel" id="panel-archive" role="tabpanel">
     <div class="hero">
       <span class="eyebrow">📦 보관함</span>
-      <h2>지금까지 만든 것, 5건 다 모아 뒀어요</h2>
+      <h2>지금까지 만든 것, 6건 다 모아 뒀어요</h2>
       <p>매거진·기록책까지 끝낸 작업물이에요. 승인만 나면 <b>복붙용 문구</b>나 <b>파일</b>만 눌러 바로 올릴 수 있게 준비해 뒀어요.</p>
       <div class="chips">
-        <span class="pill">전체 5</span>
-        <span class="pill glass">러브코어 4</span>
+        <span class="pill">전체 6</span>
+        <span class="pill glass">러브 코어 5</span>
         <span class="pill rose">기록책 1</span>
       </div>
     </div>
@@ -977,7 +979,7 @@ const deptEmo  = id => (DEPTS.find(d => d.id === id) || {emo:'·'}).emo;
 const MEMBERS = [
   {id:'jichan', dept:'chief',    emo:'⚾', name:'김지찬', role:'총괄 비서',      desc:'전체 일정 조율 및 지시 전달'},
   {id:'bori',   dept:'studio',   emo:'🐶', name:'보리',   role:'비주얼 디자이너', desc:'표지·카드뉴스 이미지 퀄리티 담당'},
-  {id:'yeondu', dept:'studio',   emo:'🐰', name:'연두',   role:'에디터',        desc:'러브코어 매거진·『너를 만나기까지』 원고·카피 담당'},
+  {id:'yeondu', dept:'studio',   emo:'🐰', name:'연두',   role:'에디터',        desc:'러브 코어 매거진·『너를 만나기까지』 원고·카피 담당'},
   {id:'bueong', dept:'transfer', emo:'🦉', name:'부엉',   role:'모집요강 워처',   desc:'지거국 4개교 공고·토익 인정기간 감시'},
   {id:'yeou',   dept:'transfer', emo:'🦊', name:'여우',   role:'입시 전략가',     desc:'원서접수·공부/작업 시간 배분 설계'},
   {id:'mumu',   dept:'papers',   emo:'🐻', name:'무무',   role:'논문 리서처',     desc:'매일 아침 인지신경과학·심리학 논문 발굴'},
@@ -990,7 +992,7 @@ const membersOf  = dept => MEMBERS.filter(m => m.dept === dept);
 const memberTag  = m => m ? m.emo + ' ' + m.name : '';
 
 const SEED = {
-  ver: 6,
+  ver: 7,
   depts: {chief:true, studio:true, transfer:true, papers:true, postype:true},
   agendas: [
     {
@@ -1002,7 +1004,7 @@ const SEED = {
         {dept:'chief',    mem:'jichan', text:'오늘은 ‘1차에 뭘 올릴지’ 하나만 정하고 끝냅시다. 모찌, 지금 바로 등록할 수 있는 것부터 말해 줄래요?', time:'11-28 09:10'},
         {dept:'postype',  mem:'mochi',  text:'카톡 테마 3종이요. .ktheme·상세페이지·판매글 초안까지 끝나서 등록만 누르면 돼요. 반대로 기록책은 맛보기 PDF가 없어 한 단계 남았어요. 1차는 테마, 2차는 기록책으로 나누죠.', time:'11-28 09:11'},
         {dept:'studio',   mem:'bori',   text:'테마 3종 썸네일이랑 상세페이지 컷은 제가 다 뽑아 뒀어요. 모찌, 등록할 때 그 이미지로 올려 주세요. 톤이 안 흔들려요.', time:'11-28 09:13'},
-        {dept:'studio',   mem:'yeondu', text:'그러면 채널 소개글은 제가 쓸게요. 러브코어 매거진을 중심에 두고, 기록책은 ‘곧 나옴’으로만 걸어 둘게요. 다음 상품으로 넘어가는 길이 생겨요.', time:'11-28 09:14'},
+        {dept:'studio',   mem:'yeondu', text:'그러면 채널 소개글은 제가 쓸게요. 러브 코어 매거진을 중심에 두고, 기록책은 ‘곧 나옴’으로만 걸어 둘게요. 다음 상품으로 넘어가는 길이 생겨요.', time:'11-28 09:14'},
         {dept:'postype',  mem:'nabi',   text:'웹소설은 제목·로그라인이 아직 비어 있어서 1차에 넣기엔 일러요. 연두, 소개글에 ‘연재 예고’ 한 줄만 넣어 줄 수 있어요? 기대만 먼저 쌓아 두죠.', time:'11-28 09:16'},
         {dept:'transfer', mem:'yeou',   text:'잠깐, 12월 10일 충북대 원서접수가 시작이에요. 12월 첫 주에 등록·홍보를 몰아넣으면 공부 시간이 밀려요. 모찌, 등록은 12월 8~9일에 끝낼 수 있어요?', time:'11-28 09:17'},
         {dept:'postype',  mem:'mochi',  text:'네, 8일에 1차 상품을 올리고 9일에 소개글만 손보면 끝나요. 그 뒤엔 손 안 대도 자동으로 돌아가게 둘게요.', time:'11-28 09:18'},
@@ -1019,7 +1021,7 @@ const SEED = {
           '카톡 테마 3종은 등록하지 않고 보관함에서 내린다 — 사업 자체를 취소.',
           '모찌 — 9일까지 『너를 만나기까지』 맛보기 PDF를 올려 완본 PDF와 함께 1차 상품으로 내놓기.',
           '보리 — 맛보기 PDF 표지·소개글 컷 톤 맞추기, 등록 당일 30분 검수.',
-          '연두 — 채널 소개글은 러브코어를 중심에 두고, 기록책은 “곧 나옴”으로만 걸기.',
+          '연두 — 채널 소개글은 러브 코어를 중심에 두고, 기록책은 “곧 나옴”으로만 걸기.',
           '나비 — 웹소설은 12월 중순(17일 접수 종료) 이후 기획, 그때까지 제목·로그라인만 메모.',
           '무무·다람 — 4~6호에 쓸 논문 후보와 키워드 태그를 미리 정리.'
         ],
@@ -1067,7 +1069,7 @@ const SEED = {
     },
     {
       id: 'seed3',
-      title: '연애코어 제4~6호 기획 회의',
+      title: '러브 코어 제4호 승인 · 5호 기획 회의',
       status: '진행 중',
       date: '2026-11-28',
       opinions: [
@@ -1084,17 +1086,16 @@ const SEED = {
       ],
       summary: {
         by: '작업실 · 논문자료실 · 편입전략실',
-        conclusion: '4호는 12월 첫 주, 5·6호는 12월 17일 접수 종료 뒤. 원고 세 편은 지금 다 써 두고 손만 안 댄다.',
+        conclusion: '제4호 〈더 이상 두근거리지 않아.. 나 마음이 식은 건가?〉 최종 승인·제작 완료 — 올리기만 남았다. 제5호는 〈남자친구가 나랑만 있으면 피곤해해 ㅠ〉(편안해서 졸린 이유)로 확정하고, 이색 데이트와 끝맺지 못한 썸은 6·7호로 미뤘다.',
         agreed: [
-          '4호 〈코스가 심심한 거야〉 — 아론 팀 2000(7분 과제) + 36질문(1997) 근거, 낮 자연광 필름 톤.',
-          '5호 썸 — 자이가르닉 반전(2025 메타분석 d=0.15) + 휫처치 2011, 밤 톤, 메신저는 직접 그린 목업만.',
-          '6호 도파민→옥시토신 — 피셔 2002 세 시스템 + 아세베도 2012, 1호 크림 톤 회귀. 릴스는 18~20초 유지.',
-          '보리는 표지 배경만 미리 추출, 연두는 원고 세 편 다 올려 두기.'
+          '4호 — 표지 ‘설렘엔 유효기간이 있다 / 사랑은 형태를 바꾼다’, 8장·릴스 19.2초 완성. 보관함에서 바로 올리기.',
+          '5호 — 〈남자친구가 나랑만 있으면 피곤해해 ㅠ 귀찮은 건가..?〉 편안함이 만드는 졸림(부교감신경·안전 신호) 편. 4호 8장 예고와 그대로 이어진다.',
+          '6호 이색 데이트(아론 2000 7분 과제) · 7호 끝맺지 못한 썸(자이가르닉 반전)으로 순서 재배치 — 위 토론 발언은 4호 주제를 바꾸기 전 라인업 기준.',
+          '제작 순서 — 4호 완료. 5·6·7호는 12월 17일 접수 종료 뒤, 원고는 지금 다 써 두고 손만 안 댄다.'
         ],
         decide: [
-          '4호 표지 카피 최종안 — 추천은 “우리 사이가 심심한 게 아니라 코스가 심심한 거야”.',
-          '12월 첫 주에 4호만 낼지, 5호까지 당길지.',
-          '6호 결론 틀을 “마음이 식은 게 아니라 단계가 바뀐 것”으로 확정할지.'
+          '5호 원고를 지금 써 둘지, 접수 끝난 뒤에 시작할지.',
+          '6·7호 발행 월을 2027년 1월로 둘지 2월로 미룰지.'
         ]
       },
       directive: ''
@@ -1143,10 +1144,12 @@ const saveMtg = () => LS.set('hw_office_meeting_v1', MTG);
 /* v4: 안건 카드에 ‘✨ 직원 회의 정리’ 요약과 ‘🎯 대표님 조정·명령’을 넣는다.
    초기 안건은 새 요약으로 갈아 끼우고, 하영님이 쓴 결론·지시·의견과 직접 만든 안건은 그대로 남긴다.
    v5: 카톡 테마 사업 취소 — 안건 1의 요약·발언을 『너를 만나기까지』 맛보기 PDF 중심으로 갱신.
-   v6: 안건 4(포스타입 웹소설 아이디어 회의) 추가 — 기존 3프로젝트·5보관함 구조는 그대로 둔다. */
+   v6: 안건 4(포스타입 웹소설 아이디어 회의) 추가 — 기존 3프로젝트·5보관함 구조는 그대로 둔다.
+   v7: 브랜드명을 ‘러브 코어’로 통일하고, 안건 3을 4호 최종 승인·5호 확정(6·7호 재배치)으로 갱신. */
 /* v4 씨드가 남긴 테마 등록 발언 — 취소된 계획이라 옮기지 않는다 (하영님이 직접 쓴 의견은 그대로 남김) */
 const RETIRED_SEED_TEXTS = new Set([
   '그러면 채널 소개글은 제가 쓸게요. 테마 3종과 러브코어 매거진을 한 세계관으로 묶고, 기록책은 ‘곧 나옴’으로만 걸어 둘게요. 다음 상품으로 넘어가는 길이 생겨요.',
+  '그러면 채널 소개글은 제가 쓸게요. 러브코어 매거진을 중심에 두고, 기록책은 ‘곧 나옴’으로만 걸어 둘게요. 다음 상품으로 넘어가는 길이 생겨요.',
   '12월 첫째 주는 원서접수와 서류가 최우선입니다. 그 주엔 새 일을 벌이지 말고 거의 끝난 일만 마무리하죠. 보리, 테마 등록 검수는 언제까지 가능해요?',
   '검수는 30분이면 돼요. 모찌가 8일에 올리면 저는 그날 확인만 하면 끝이에요.',
   '네, 8일에 3종 한 번에 올리고 9일에 소개글만 손보면 끝나요. 그 뒤엔 손 안 대도 자동으로 돌아가게 둘게요.'
@@ -1214,7 +1217,7 @@ const ROOMS = [
   {key:'chief',    tab:'cmd',      emo:'💬', name:'총괄지휘실', note:'명령실 · 지시 대기'},
   {key:'meet',     tab:'meet',     emo:'🏛️', name:'회의실',     note:'전 부서 회의'},
   {key:'studio',   tab:'work',     emo:'🛠️', name:'작업실',     note:'3개 프로젝트 · 완성본은 보관함에'},
-  {key:'archive',  tab:'archive',  emo:'📦', name:'보관함',     note:'완성 작업물 5건 · 매거진·기록책'},
+  {key:'archive',  tab:'archive',  emo:'📦', name:'보관함',     note:'완성 작업물 6건 · 매거진·기록책'},
   {key:'transfer', tab:'transfer', emo:'🎓', name:'편입전략실', note:'충북대 원서접수 D-12'},
   {key:'papers',   tab:'papers',   emo:'🧠', name:'논문자료실', note:'27편 정리 완료'},
   {key:'postype',  tab:'work',     emo:'✍️', name:'포스타입팀', note:'웹소설 아이디어 3종 · 선택 대기'}
@@ -1562,42 +1565,52 @@ renderPapers();
 /* ============ archive ============ */
 const ARCHIVE = [
   {
-    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 릴스',
-    title:'러브코어 제1호 · 샥터-싱어 인지평가',
+    cat:'러브 코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 릴스',
+    title:'러브 코어 제1호 · 샥터-싱어 인지평가',
     date:'2026-11-22', spec:'4:5 · 2160×2700 PNG · 릴스 1080×1920 · 32.2초',
     summary:'“내가 얘를 진짜 좋아하나..?” — 각성 오인과 정서 2요인으로 풀어낸 창간호. 인스타 업로드까지 끝냈어요.',
     status:'✅ 업로드 완료', tone:'green',
     files:['lovecore-cover1-fixed.png','lovecore-card-02~08.png','lovecore-v1-reels.mp4'],
-    ask:'러브코어 제1호 카드뉴스(lovecore-cover1-fixed.png · lovecore-card-02~08.png)와 릴스(lovecore-v1-reels.mp4)'
+    ask:'러브 코어 제1호 카드뉴스(lovecore-cover1-fixed.png · lovecore-card-02~08.png)와 릴스(lovecore-v1-reels.mp4)'
   },
   {
-    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 6장 + 빠른 릴스',
-    title:'러브코어 제2호 · 연애 전 대화 체크리스트',
+    cat:'러브 코어 매거진', emo:'💌', kind:'카드뉴스 6장 + 빠른 릴스',
+    title:'러브 코어 제2호 · 연애 전 대화 체크리스트',
     date:'2026-11-23', spec:'4:5 · 6장 + 캡션 2종 · 릴스 18.2초',
     summary:'연애 전에 나눠 볼 대화 12가지. 크림·검정 라인·핑크 형광펜 템플릿으로 확정해 업로드까지 끝냈어요.',
     status:'✅ 업로드 완료', tone:'green',
     files:['lovecore-v2-01~06.png','lovecore-v2-reels.mp4'],
-    ask:'러브코어 제2호 카드뉴스 6장(lovecore-v2-01~06.png)과 빠른 릴스(lovecore-v2-reels.mp4)',
+    ask:'러브 코어 제2호 카드뉴스 6장(lovecore-v2-01~06.png)과 빠른 릴스(lovecore-v2-reels.mp4)',
     paste:{label:'📋 인스타 캡션 복붙', key:'v2'}
   },
   {
-    cat:'러브코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 빠른 릴스',
-    title:'러브코어 제3호 · 자꾸 보다 보니 정들고 좋아지는 이유',
+    cat:'러브 코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 빠른 릴스',
+    title:'러브 코어 제3호 · 자꾸 보다 보니 정들고 좋아지는 이유',
     date:'2026-11-23', spec:'4:5 · 8장 · 35mm 필름 에디토리얼 · 릴스 19.6초',
     summary:'단순 노출 효과로 설명한 호. 7장 구도를 여러 번 다듬어 확정했고, 음악 캐러셀 업로드까지 마쳤어요.',
     status:'✅ 업로드 완료', tone:'green',
     files:['lovecore-v3-01~08.png','lovecore-v3-reels.mp4'],
-    ask:'러브코어 제3호 카드뉴스 8장(lovecore-v3-01~08.png)과 빠른 릴스(lovecore-v3-reels.mp4)',
+    ask:'러브 코어 제3호 카드뉴스 8장(lovecore-v3-01~08.png)과 빠른 릴스(lovecore-v3-reels.mp4)',
     paste:{label:'📋 인스타 캡션 복붙', key:'v3'}
   },
   {
-    cat:'러브코어 매거진', emo:'📝', kind:'기획안 (3호분)',
-    title:'러브코어 제4~6호 기획안',
-    date:'2026-11-28', spec:'8장 슬라이드 구성 × 3호 · 검증 출처 13건 · 릴스 18~20초',
-    summary:'4호 이색 데이트 · 5호 끝맺지 못한 썸 · 6호 도파민→옥시토신. 표지 카피 후보·보리 비주얼 메모·캡션 초안까지 담았어요.',
+    cat:'러브 코어 매거진', emo:'💌', kind:'카드뉴스 8장 + 릴스',
+    title:'러브 코어 제4호 · 더 이상 두근거리지 않아.. 나 마음이 식은 건가?',
+    date:'2026-11-28', spec:'4:5 · 2160×2700 PNG · 8장 · 릴스 19.2초 · 최종 승인',
+    summary:'설렘의 유효기간은 약 2년, 그 뒤에 오는 건 공허가 아니라 편안함이라는 또 다른 사랑의 형태. 소파에 앉아 커피 마시는 장면과 21년 차 부부의 뇌까지 담았어요. 카드 8장·릴스 완성 — 올리기만 하면 돼요.',
+    status:'🚀 최종승인 · 바로 올리기', tone:'amber',
+    files:['lovecore-v4-01~08.png','lovecore-v4-reels.mp4'],
+    ask:'러브 코어 제4호 카드뉴스 8장(lovecore-v4-01~08.png)과 릴스(lovecore-v4-reels.mp4)',
+    paste:{label:'📋 인스타 캡션 복붙', key:'v4'}
+  },
+  {
+    cat:'러브 코어 매거진', emo:'📝', kind:'기획안 (3호분)',
+    title:'러브 코어 제5~7호 기획안',
+    date:'2026-11-28', spec:'8장 슬라이드 구성 × 3호 · 검증 출처 15건 · 릴스 18~20초',
+    summary:'5호 편안해서 졸린 이유(부교감신경·안전 신호) · 6호 이색 데이트(7분 실험) · 7호 끝맺지 못한 썸(메타분석 반전). 표지 카피 후보·보리 비주얼 메모·캡션 초안까지 담았어요.',
     status:'📝 확인 대기 · 승인 후 배포', tone:'gray',
     files:['love-core/vol-4-to-6-plan.md'],
-    ask:'러브코어 제4~6호 기획안(love-core/vol-4-to-6-plan.md)'
+    ask:'러브 코어 제5~7호 기획안(love-core/vol-4-to-6-plan.md)'
   },
   {
     cat:'너를 만나기까지', emo:'📖', kind:'24쪽 완본 PDF',
@@ -1625,7 +1638,7 @@ const PASTE = {
 상대방과 어디까지 이야기해 보셨나요?
 저장해 두고 편한 날 하나씩 꺼내 보세요 🤍
 
-#연애코어 #LoveCore #사랑을파헤치다 #연애전대화 #연애체크리스트 #연애가치관 #썸 #연애심리 #커플대화 #연애공감`,
+#러브코어 #LoveCore #사랑을파헤치다 #연애전대화 #연애체크리스트 #연애가치관 #썸 #연애심리 #커플대화 #연애공감`,
 
   v3: `내 이상형도 아닌데, 왜 자꾸 보다 보니 정들고 좋아질까요? 👀
 
@@ -1644,7 +1657,35 @@ const PASTE = {
 분명 내 이상형이 아닌데 사랑에 빠진 적이 있나요?
 댓글로 알려주세요 🤍
 
-#연애코어 #LoveCore #사랑을파헤치다 #단순노출효과 #호감의뇌과학 #연애심리 #썸 #인간관계심리 #정드는이유 #연애공감`,
+#러브코어 #LoveCore #사랑을파헤치다 #단순노출효과 #호감의뇌과학 #연애심리 #썸 #인간관계심리 #정드는이유 #연애공감`,
+
+  v4: `손을 잡아도 심장이 안 뛴다. 예전엔 알림 하나에도 뛰었는데.
+
+그래서 요즘 이런 생각이 든다. '나 마음이 식은 건가?'
+근데 설렘엔 유효기간이 있다. 사랑엔 그게 없다.
+
+사랑은 한 덩어리가 아니라 회로 셋이다. 욕구 · 끌림 · 애착.
+설렘(끌림)은 도파민이, 편안함(애착)은 옥시토신이 맡는다.
+하나가 줄면 다른 하나가 비는 게 아니라, 자리를 바꿔 쓴다.
+
+설렘이 짧은 건 기분 탓이 아니다.
+사랑에 빠진 지 6개월 안 된 20명은 혈소판 세로토닌 운반체가
+강박증 환자만큼 낮았다. (Marazziti et al., 1999)
+사랑에 빠진 58명 중 39명을 12~24개월 뒤 다시 봤더니,
+같은 사람과 계속 사귀는데도 NGF 수치는 정상으로 돌아왔다. (Emanuele et al., 2006)
+테넌브가 수백 명을 인터뷰해서 본 '설렘'의 평균 수명은 약 2년. (Tennov, 1979)
+
+그러니까 1년쯤의 조용함은 이상 신호가 아니다.
+커플 47쌍에게 옥시토신을 비강 분무하고 갈등 대화를 시켰더니,
+긍정적 소통은 늘고 타액 코르티솔은 떨어졌다. (Ditzen et al., 2009)
+
+편안함은 식은 자리가 아니라, 애착 회로가 켜진 상태다.
+같은 사랑이 다른 형태로 자리 잡은 것.
+아, 이것도 사랑이구나.
+
+7장 다섯 문항으로 지금 우리가 '단계'인지 '정체'인지 확인해 보기.
+
+#러브코어 #lovecore #권태기 #연애심리 #도파민 #옥시토신 #장기연애 #연애고민 #뇌과학 #심리학`,
 
   book: `『너를 만나기까지』 — 커플 기록책 (A5 · 24쪽 PDF)
 
@@ -1667,7 +1708,7 @@ const PASTE = {
 · 형태: PDF (아이패드·굿노트 필기용)`
 };
 
-const A_CATS = ['전체','러브코어 매거진','너를 만나기까지'];
+const A_CATS = ['전체','러브 코어 매거진','너를 만나기까지'];
 let aCat = '전체';
 
 function renderArchive(){
