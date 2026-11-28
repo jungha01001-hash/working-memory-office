@@ -884,9 +884,15 @@ const saveMtg = () => LS.set('hw_office_meeting_v1', MTG);
 /* v2: 초기 안건을 ‘직원이 서로 이름 부르며 대화하는’ 형식으로 교체.
    직접 올린 안건은 그대로 두고, 초기 안건만 새 버전으로 갈아 끼운다. */
 if(MTG.ver !== SEED.ver){
+  const prev = new Map(MTG.agendas.map(a => [a.id, a]));
   const seedIds = new Set(SEED.agendas.map(a => a.id));
+  const fresh = JSON.parse(JSON.stringify(SEED.agendas)).map(a => {
+    const old = prev.get(a.id);
+    if(old && (old.conclusion || '').trim()) a.conclusion = old.conclusion;
+    return a;
+  });
   const mine = MTG.agendas.filter(a => !seedIds.has(a.id));
-  MTG.agendas = JSON.parse(JSON.stringify(SEED.agendas)).concat(mine);
+  MTG.agendas = fresh.concat(mine);
   MTG.ver = SEED.ver;
   saveMtg();
 }
