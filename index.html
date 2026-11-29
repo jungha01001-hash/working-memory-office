@@ -1546,7 +1546,7 @@ let MAIL = LS.get(MAIL_KEY, {url:'', key:''});
 if(!MAIL || typeof MAIL !== 'object' || Array.isArray(MAIL)) MAIL = {url:'', key:''};
 if(typeof MAIL.url !== 'string') MAIL.url = '';
 if(typeof MAIL.key !== 'string') MAIL.key = '';
-let MAIL_MSGS = [], MAIL_ROOM = '', MAIL_ME = '', MAIL_DRAFTS = [], MAIL_BUSY = false;
+let MAIL_MSGS = [], MAIL_ROOM = '', MAIL_ME = '', MAIL_DRAFTS = [], MAIL_BUSY = false, MAIL_HAS_MORE = false;
 
 function mailNorm(v){
   let s = String(v == null ? '' : v).trim().replace(/\s+/g, '');
@@ -1574,7 +1574,7 @@ function mailClock(sec){
   const p = n => String(n).padStart(2, '0');
   return p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
-function mailErrText(status, code){
+function mailErrText(status, code, retry){
   if(status === 401 || code === 'key_missing') return '비서 열쇠가 없거나 비어 있어요. amk_… 열쇠를 다시 넣어 주세요.';
   if(status === 403 || code === 'forbidden') return '이 열쇠로는 이 방에 들어갈 수 없어요. 방 주소와 열쇠가 같은 방 것인지 확인해 주세요.';
   if(status === 404 || code === 'room_not_found' || code === 'not_found') return '방을 찾지 못했어요. 주소의 /r/방코드를 확인해 주세요.';
@@ -1583,7 +1583,8 @@ function mailErrText(status, code){
   if(code === 'duplicate') return '같은 내용을 방금 보냈어요. 조금 뒤에 다시 보내 주세요.';
   if(code === 'reply_to_invalid') return '답장 대상 글을 찾지 못했어요. 새 글을 다시 읽고 보내 주세요.';
   if(code === 'text_sensitive') return '비밀번호·인증번호처럼 보이는 내용은 우편함이 받지 않아요.';
-  if(status === 429 || code === 'rate_limited' || code === 'quota') return '요청이 너무 잦거나 오늘 한도를 넘었어요. 잠시 뒤 다시 해 주세요.';
+  if(status === 429 || code === 'rate_limited' || code === 'quota')
+    return '우편함은 비서가 30초에 한 번 정도만 새 글을 확인해요' + (retry ? ' (' + retry + '초 뒤에)' : '') + '. 조금 뒤 다시 읽어 주세요.';
   if(!status) return '우편함에 닿지 못했어요. 인터넷 연결과 방 주소를 확인해 주세요.';
   return '우편함이 응답하지 않았어요' + (code ? ' (' + code + ')' : '') + '. 잠시 뒤 다시 해 주세요.';
 }
@@ -1644,7 +1645,8 @@ function mailRenderMsgs(){
   const cnt = $('#mail-count'); if(cnt) cnt.textContent = MAIL_MSGS.length + '개';
   const line = $('#mail-roomline');
   if(line && MAIL_ROOM){
-    line.textContent = '💌 ' + MAIL_ROOM + (MAIL_ME ? ' · 나: ' + MAIL_ME : '') + ' · 최근 ' + MAIL_MSGS.length + '개';
+    line.textContent = '💌 ' + MAIL_ROOM + (MAIL_ME ? ' · 나: ' + MAIL_ME : '') + ' · 최근 ' + MAIL_MSGS.length + '개'
+      + (MAIL_HAS_MORE ? ' · 글이 많아 처음 50개만 불러왔어요' : '');
   }
   const who = $('#mail-identity');
   if(who) who.innerHTML = MAIL_ME
@@ -1665,39 +1667,59 @@ function mailRenderMsgs(){
       + '<div class="mt">' + esc(m.text || '') + '</div></div>';
   }).join('');
 }
+async function mailGet(path){
+  const api = mailRoomUrl(), key = mailKey();
+  if(!api) return {ok:false, note:'방 주소를 …/r/방코드 형태로 넣고 저장해 주세요'};
+  if(!key) return {ok:false, note:'비서 열쇠(amk_…)를 넣고 저장해 주세요'};
+  try{
+    const r = await fetch(api + path, {headers:{'X-Mailbox-Key':key}, cache:'no-store'});
+    let d = null; try{ d = await r.json(); }catch(e){ d = null; }
+    if(!r.ok){
+      const retry = d && d.retry_after ? String(d.retry_after) : '';
+      return {ok:false, note: mailErrText(r.status, d && d.error, retry)};
+    }
+    if(!d || !Array.isArray(d.messages)) return {ok:false, note:'우편함이 예상과 다른 응답을 보냈어요. 잠시 뒤 다시 읽어 주세요.'};
+    return {ok:true, data:d};
+  }catch(e){
+    return {ok:false, note:'우편함에 닿지 못했어요. 인터넷 연결과 방 주소를 확인해 주세요.'};
+  }
+}
+function mailMerge(list){
+  const seen = {};
+  MAIL_MSGS.forEach(m => { if(m && m.id != null) seen[m.id] = true; });
+  let added = 0;
+  (list || []).forEach(m => {
+    if(!m || m.id == null || seen[m.id]) return;
+    seen[m.id] = true; MAIL_MSGS.push(m); added += 1;
+  });
+  MAIL_MSGS.sort((a, b) => (a.created_at || 0) - (b.created_at || 0));
+  if(MAIL_MSGS.length > 200) MAIL_MSGS = MAIL_MSGS.slice(-200);
+  return added;
+}
+/* 우편함의 읽기는 '내가 마지막으로 읽은 뒤의 새 글'을 준다. 그래서 새 글이 하나도 없고
+   화면이 비어 있으면, 방의 처음 50개를 한 번 더 받아 맥락으로 보여 준다(비서 읽기 간격 30초 때문에 한 번만). */
 async function mailLoad(quiet){
-  const api = mailRoomUrl();
-  if(!api){ toast('방 주소를 …/r/방코드 형태로 넣고 저장해 주세요'); return false; }
-  const key = mailKey();
-  if(!key){ toast('비서 열쇠(amk_…)를 넣고 저장해 주세요'); return false; }
   const btn = $('#mail-load'), label = btn ? btn.textContent : '';
   if(btn){ btn.disabled = true; btn.textContent = '불러오는 중…'; }
   try{
-    const r = await fetch(api + '/messages', {headers:{'X-Mailbox-Key':key}, cache:'no-store'});
-    let d = null; try{ d = await r.json(); }catch(e){ d = null; }
-    if(!r.ok){
-      const msg = mailErrText(r.status, d && d.error);
-      if(!quiet) toast(msg);
-      mailNote(msg);
-      return false;
+    const first = await mailGet('/messages');
+    if(!first.ok){ if(!quiet) toast(first.note); mailNote(first.note); return false; }
+    MAIL_ROOM = (first.data.room && first.data.room.name) || MAIL_ROOM;
+    MAIL_ME = (first.data.me && first.data.me.name) || MAIL_ME;
+    let added = mailMerge(first.data.messages);
+    if(!MAIL_MSGS.length){
+      const hist = await mailGet('/messages?since=0');
+      if(hist.ok){
+        added = mailMerge(hist.data.messages);
+        MAIL_HAS_MORE = !!hist.data.more;
+      }
     }
-    if(!d || !Array.isArray(d.messages)){
-      const msg = '우편함이 예상과 다른 응답을 보냈어요. 잠시 뒤 다시 읽어 주세요.';
-      if(!quiet) toast(msg);
-      mailNote(msg);
-      return false;
-    }
-    MAIL_MSGS = d.messages.slice();
-    MAIL_ROOM = (d.room && d.room.name) || '';
-    MAIL_ME = (d.me && d.me.name) || '';
     mailRenderMsgs();
-    if(!quiet) toast('새 글 ' + MAIL_MSGS.length + '개를 가져왔어요 💌');
+    if(!quiet){
+      toast(added ? '새 글 ' + added + '개를 가져왔어요 💌'
+        : (MAIL_MSGS.length ? '새 글은 없어요. 이미 읽은 최근 글은 그대로 있어요' : '이 방에는 아직 글이 없어요'));
+    }
     return true;
-  }catch(e){
-    const msg = '우편함에 닿지 못했어요. 인터넷 연결과 방 주소를 확인해 주세요.';
-    if(!quiet) toast(msg);
-    mailNote(msg);
-    return false;
   }finally{
     if(btn){ btn.disabled = false; btn.textContent = label || '🔄 새 글 읽기'; }
   }
