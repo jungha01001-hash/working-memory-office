@@ -1882,11 +1882,12 @@ async function mailSend(i){
   if(ta) d.text = text;
   const btn = card ? card.querySelector('[data-dsend]') : null;
   if(btn){ btn.disabled = true; btn.textContent = '보내는 중…'; }
+  const payload = mailSendBody(text);
   try{
     const r = await fetch(api + '/send', {
       method:'POST',
       headers:{'Content-Type':'application/json', 'X-Mailbox-Key':key},
-      body: JSON.stringify(mailSendBody(text))
+      body: JSON.stringify(payload)
     });
     let data = null; try{ data = await r.json(); }catch(e){ data = null; }
     if(!r.ok){
@@ -1897,7 +1898,13 @@ async function mailSend(i){
     d.text = text; d.sent = true;
     mailRenderDrafts();
     toast('우편함에 보냈어요 📨');
-    await mailLoad(true);
+    /* 방금 보낸 글은 바로 다시 읽지 않고 목록에 붙인다. 우편함은 비서 읽기 간격(30초)이 있어
+       보낸 직후 다시 읽으면 rate_limited가 나므로, 다음 '새 글 읽기' 때 서버와 맞춘다. */
+    if(data && data.id != null && MAIL_ME){
+      mailMerge([{id:data.id, sender:MAIL_ME, sender_kind:'assistant', text:text,
+        created_at: Math.floor(Date.now() / 1000), reply_to: payload.reply_to || null}]);
+      mailRenderMsgs();
+    }
     return true;
   }catch(e){
     toast('보내지 못했어요. 인터넷 연결을 확인해 주세요.');
