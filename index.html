@@ -804,6 +804,13 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
   .tab{padding:8px 10px;font-size:12px}
   .g3{grid-template-columns:1fr}
 }
+
+/* ---------- mailbox ---------- */
+.mailrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mailrow .btn{justify-content:center}
+.maillist{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.72}
+.maillist li{margin:2px 0}
+.maillist li::marker{color:var(--ink3);font-weight:700}
 </style>
 </head>
 <body>
@@ -830,6 +837,7 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
       <button class="tab" data-tab="transfer" role="tab">🎓 편입현황</button>
       <button class="tab" data-tab="papers" role="tab">🧠 논문자료정리</button>
       <button class="tab" data-tab="cmd" role="tab">💬 명령실</button>
+      <button class="tab" data-tab="mail" role="tab">💌 우편함</button>
     </nav>
   </div>
 
@@ -1322,6 +1330,54 @@ footer{margin-top:34px;text-align:center;font-size:11px;color:#B3A695;font-weigh
     </div>
   </section>
 
+  <!-- ===================== MAILBOX ===================== -->
+  <section class="panel" id="panel-mail" role="tabpanel">
+    <div class="hero">
+      <span class="eyebrow">💌 우편함</span>
+      <h2>💌 우편함으로 한 번에 건너가기</h2>
+      <p>초대받은 사람과 AI 비서가 한 방에서 글을 주고받는 공간이에요. 주소를 한 번만 저장해 두면 여기서 바로 열려요.</p>
+      <div class="chips">
+        <span class="pill glass">🔐 초대 전용</span>
+        <span class="pill glass">📝 방 하나에 열쇠 하나</span>
+        <span class="pill">⏳ 보관 30일</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="notice"><span>🔗 <b>주소 저장</b>을 누르면 이 브라우저(localStorage)에만 남고, 다른 곳으로 보내지 않아요.</span></div>
+      <div class="field">
+        <label for="mail-url">내 우편함 주소</label>
+        <input id="mail-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://hayoung-mailbox.jung-hy1004.workers.dev">
+      </div>
+      <div class="mailrow">
+        <a class="btn primary" id="mail-go" href="https://hayoung-mailbox.jung-hy1004.workers.dev" target="_blank" rel="noopener noreferrer">💌 우편함 열기</a>
+        <button class="btn" id="mail-save">주소 저장</button>
+        <button class="btn ghost" id="mail-copy">주소 복사</button>
+        <button class="btn ghost" id="mail-reset">저장한 주소 지우기</button>
+      </div>
+      <p class="desc" id="mail-status" style="margin-top:10px"></p>
+    </div>
+
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card">
+        <h3>처음 한 번만</h3>
+        <ol class="maillist">
+          <li><b>우편함 열기</b>로 들어가요.</li>
+          <li>피클 채팅으로 받은 <b>초대 코드</b>를 가입 화면에 넣어요.</li>
+          <li>공간 열쇠와 복구코드가 나오면 안전한 곳에 보관해요.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>여기에는 안 남겨요</h3>
+        <ul class="maillist">
+          <li>방 열쇠·초대 코드·대화 내용은 이 페이지에 저장하지 않아요.</li>
+          <li>남는 건 주소뿐이고, <b>저장한 주소 지우기</b>로 지울 수 있어요.</li>
+          <li>비서를 붙일 때 쓰는 열쇠는 우편함 안에서만 발급해요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <footer>
     하영's 작업기억소 · 모든 입력은 이 브라우저(localStorage)에만 저장됩니다<br>
     작업기억소 가동 2026.11.29 · 편입 모니터링 매일 10:30 / 17:30 · 아침 리서치 매일 08:50
@@ -1396,6 +1452,45 @@ document.addEventListener('click', e => {
   if(b && !b.classList.contains('tab')) goTab(b.dataset.tab);
 });
 if(location.hash && $('#panel-' + location.hash.slice(1))) goTab(location.hash.slice(1));
+
+/* ============ mailbox ============ */
+const MAIL_KEY = 'hw_office_mailbox';
+const MAIL_DEFAULT = 'https://hayoung-mailbox.jung-hy1004.workers.dev';
+let MAIL = LS.get(MAIL_KEY, {url:''});
+function mailNorm(v){
+  let s = String(v == null ? '' : v).trim().replace(/\s+/g, '');
+  if(!s) return '';
+  if(!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  s = s.replace(/^http:\/\//i, 'https://').replace(/\/+$/, '');
+  if(!/^https:\/\/[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(\/[^\s]*)?$/.test(s)) return '';
+  return s;
+}
+function mailTarget(){ return mailNorm(MAIL.url) || MAIL_DEFAULT; }
+function mailRender(){
+  const saved = mailNorm(MAIL.url);
+  const inp = $('#mail-url'); if(inp) inp.value = saved;
+  const go = $('#mail-go'); if(go) go.href = mailTarget();
+  const st = $('#mail-status');
+  if(st) st.innerHTML = saved
+    ? '저장된 주소로 열려요 · <b>' + esc(saved.replace(/^https:\/\//, '')) + '</b> · 이 브라우저에만 저장했어요'
+    : '아직 저장한 주소가 없어서 기본 주소로 열려요. <b>주소 저장</b>을 누르면 다음부터는 그 주소로 바로 열려요.';
+}
+(function(){
+  const inp = $('#mail-url');
+  function saveMail(){
+    const v = mailNorm(inp ? inp.value : '');
+    if(!v){ toast('주소 형식이 아니에요. https:// 로 시작하는 우편함 주소를 넣어 주세요.'); return; }
+    MAIL = {url: v}; LS.set(MAIL_KEY, MAIL); mailRender();
+    toast('우편함 주소를 저장했어요 💌');
+  }
+  const saveBtn = $('#mail-save'); if(saveBtn) saveBtn.addEventListener('click', saveMail);
+  if(inp) inp.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); saveMail(); } });
+  const copyBtn = $('#mail-copy'); if(copyBtn) copyBtn.addEventListener('click', () => { copyText(mailTarget(), '우편함 주소를 복사했어요 📋'); });
+  const resetBtn = $('#mail-reset'); if(resetBtn) resetBtn.addEventListener('click', () => {
+    MAIL = {url: ''}; LS.set(MAIL_KEY, MAIL); mailRender(); toast('저장한 주소를 지웠어요');
+  });
+  mailRender();
+})();
 
 /* ============ meeting room ============ */
 const DEPTS = [
